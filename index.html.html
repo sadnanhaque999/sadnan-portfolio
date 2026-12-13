@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta
+            name="description"
+            content="MD. Sadnan Haque's cinematic cybersecurity portfolio, covering security analysis, networking, Linux, threat analysis and security operations."
+        />
+        <meta name="author" content="MD. Sadnan Haque" />
+        <meta name="theme-color" content="#030304" />
+
+        <meta
+            property="og:title"
+            content="MD. Sadnan Haque | Cyber Operations Portfolio"
+        />
+        <meta
+            property="og:description"
+            content="Explore a cinematic cyber operations portfolio focused on security analysis, threat detection and continuous learning."
+        />
+        <meta property="og:type" content="website" />
+
+        <title>MD. Sadnan Haque | Cyber Operations</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+            rel="stylesheet"
+            media="print"
+            onload="this.media = 'all'"
+        />
+
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 70'%3E%3Cpath d='M32 4L58 14V34C58 50 48 61 32 67C16 61 6 50 6 34V14Z' fill='%23030304' stroke='%23ff2f38' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='22' font-weight='bold' fill='%23ff2f38' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E"
+        />
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body class="locked">
+        <div
+            class="loading-screen"
+            id="loader"
+            role="status"
+            aria-label="Initialising cyber operations interface"
+        >
+            <div class="loader-core">
+                <div class="loader-ring"></div>
+
+                <svg
+                    class="loader-shield"
+                    viewBox="0 0 64 70"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M32 4L58 14V34C58 50 48 61 32 67C16 61 6 50 6 34V14Z"
+                        fill="#09090b"
+                        stroke="#ff2f38"
+                        stroke-width="2.2"
+                    />
+                    <path
+                        d="M21 34L29 42L44 26"
+                        fill="none"
+                        stroke="#ff2f38"
+                        stroke-width="2.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+                <div class="loader-kicker">
+                    Security protocol initialisation
+                </div>
+                <div class="loader-percentage">
+                    <span id="loaderNumber">0</span>%
+                </div>
+                <div class="loader-track">
+                    <div class="loader-progress" id="loaderProgress"></div>
+                </div>
+                <div class="loader-status" id="loaderStatus">
+                    Booting encrypted interface
+                </div>
+                <div class="access-granted" id="accessGranted">
+                    ACCESS GRANTED
+                </div>
+            </div>
+        </div>
+
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="cursor-glow"></div>
+        <div class="vignette"></div>
+        <div class="noise"></div>
+        <div class="scanlines"></div>
+
+        <header class="site-header" id="siteHeader">
+            <a
+                class="identity interactive"
+                href="#hero"
+                aria-label="Return to the beginning"
+            >
+                <svg
+                    class="identity-mark"
+                    viewBox="0 0 64 70"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M32 4L58 14V34C58 50 48 61 32 67C16 61 6 50 6 34V14Z"
+                        fill="#08080a"
+                        stroke="#ff2f38"
+                        stroke-width="2.6"
+                    />
+                    <text
+                        x="32"
+                        y="44"
+                        fill="#ff2f38"
+                        font-family="Chakra Petch,Arial"
+                        font-size="22"
+                        font-weight="700"
+                        text-anchor="middle"
+                    >
+                        SH
+                    </text>
+                </svg>
+                <span class="identity-copy">
+                    <strong>S. Haque</strong>
+                    <span>Cyber Operations</span>
+                </span>
+            </a>
+
+            <nav
+                class="desktop-nav"
+                id="navigation"
+                aria-label="Portfolio navigation"
+            >
+                <a href="#journey">Journey</a>
+                <a href="#skills">Skills</a>
+                <a href="#operations">Operations</a>
+                <a href="#roadmap">Roadmap</a>
+                <a href="#values">Values</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button
+                class="menu-button interactive"
+                id="menuButton"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </header>
+
+        <aside class="progress-rail" aria-label="Page progress">
+            <button
+                class="progress-dot active"
+                data-target="hero"
+                data-label="Entry"
+                aria-label="Go to Entry"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="journey"
+                data-label="Journey"
+                aria-label="Go to Journey"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="skills"
+                data-label="Arsenal"
+                aria-label="Go to Skills"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="operations"
+                data-label="Operations"
+                aria-label="Go to Operations"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="roadmap"
+                data-label="Roadmap"
+                aria-label="Go to Roadmap"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="values"
+                data-label="Values"
+                aria-label="Go to Values"
+            ></button>
+            <button
+                class="progress-dot"
+                data-target="contact"
+                data-label="Connect"
+                aria-label="Go to Contact"
+            ></button>
+        </aside>
+
+        <main>
+            <section class="chapter hero" id="hero" data-scene="0">
+                <div class="chapter-shell">
+                    <div class="hero-copy">
+                        <div class="hero-status reveal">
+                            <span class="status-pulse"></span>
+                            Cyber operations centre online
+                        </div>
+
+                        <h1 class="reveal">MD. Sadnan <span>Haque</span></h1>
+
+                        <p class="hero-role reveal">
+                            Security Analyst // Aspiring SOC Operator
+                        </p>
+
+                        <p class="hero-description reveal">
+                            Building practical defensive-security skills through
+                            continuous study, technical labs, system analysis
+                            and a disciplined understanding of how modern
+                            threats operate.
+                        </p>
+
+                        <div class="hero-actions reveal">
+                            <a class="cyber-button interactive" href="#journey">
+                                Enter operations
+                                <svg
+                                    class="button-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M5 12h14M14 7l5 5-5 5"
+                                        stroke="currentColor"
+                                        stroke-width="1.6"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </a>
+
+                            <a
+                                class="cyber-button secondary interactive"
+                                href="mailto:sadnanhaque999@gmail.com"
+                            >
+                                Establish contact
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-interface reveal" aria-hidden="true">
+                        <div class="target-interface">
+                            <div class="target-axis-x"></div>
+                            <div class="target-axis-y"></div>
+
+                            <div class="target-center">
+                                <div>
+                                    <strong>SH</strong>
+                                    <span>Identity verified</span>
+                                </div>
+                            </div>
+
+                            <div class="target-data one">
+                                Node: Bangladesh<br />
+                                Protocol: Defensive
+                            </div>
+
+                            <div class="target-data two">
+                                Status: Learning<br />
+                                Focus: Analysis
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-prompt">
+                    <span class="mouse-outline"></span>
+                    Scroll to enter facility
+                </div>
+            </section>
+
+            <section class="chapter" id="journey" data-scene="1">
+                <div class="chapter-shell">
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Chapter 02 // Origin sequence
+                        </div>
+                        <h2 class="chapter-title reveal">
+                            From curiosity to
+                            <span class="accent">cyber defence</span>
+                        </h2>
+                        <p class="chapter-lead reveal">
+                            A self-directed path from asking how systems fail to
+                            learning how defenders monitor, investigate and
+                            protect them.
+                        </p>
+                    </header>
+
+                    <div class="timeline">
+                        <div class="timeline-line" aria-hidden="true"></div>
+
+                        <article class="timeline-item reveal">
+                            <div class="timeline-node"></div>
+                            <div class="timeline-copy">
+                                <div class="timeline-index">
+                                    Stage 01 // Curiosity
+                                </div>
+                                <h3>Question the system</h3>
+                                <p>
+                                    The journey began with a simple question:
+                                    how do digital systems break, and what can
+                                    be done to defend them?
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item reveal">
+                            <div class="timeline-node"></div>
+                            <div class="timeline-copy">
+                                <div class="timeline-index">
+                                    Stage 02 // Self-learning
+                                </div>
+                                <h3>Build the foundation</h3>
+                                <p>
+                                    Networking, Linux, Windows security and
+                                    command-line practice formed the technical
+                                    foundation for deeper security work.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item reveal">
+                            <div class="timeline-node"></div>
+                            <div class="timeline-copy">
+                                <div class="timeline-index">
+                                    Stage 03 // Analysis
+                                </div>
+                                <h3>Think like a defender</h3>
+                                <p>
+                                    Learning to examine events, identify
+                                    suspicious behaviour and understand the
+                                    tactics behind an attack.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item reveal">
+                            <div class="timeline-node"></div>
+                            <div class="timeline-copy">
+                                <div class="timeline-index">
+                                    Stage 04 // Mission
+                                </div>
+                                <h3>Protect what comes next</h3>
+                                <p>
+                                    The long-term goal is mastery across
+                                    detection, response, engineering and
+                                    defensive-security strategy.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="skills" data-scene="2">
+                <div class="chapter-shell">
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Chapter 03 // Capability chamber
+                        </div>
+                        <h2 class="chapter-title reveal">
+                            Technical <span class="accent">arsenal</span>
+                        </h2>
+                        <p class="chapter-lead reveal">
+                            Core disciplines currently being developed through
+                            documentation, guided practice, controlled labs and
+                            independent study.
+                        </p>
+                    </header>
+
+                    <div class="skill-grid">
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">01</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <circle
+                                        cx="5"
+                                        cy="12"
+                                        r="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <circle
+                                        cx="19"
+                                        cy="6"
+                                        r="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <circle
+                                        cx="19"
+                                        cy="18"
+                                        r="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M7 11l10-4M7 13l10 4"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Networking</h3>
+                            <p>
+                                TCP/IP, traffic flow, routing, ports, protocols
+                                and firewall fundamentals.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">02</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <rect
+                                        x="3"
+                                        y="4"
+                                        width="18"
+                                        height="16"
+                                        rx="2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M7 9l3 3-3 3M12 15h5"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Linux</h3>
+                            <p>
+                                Command-line operation, permissions, processes,
+                                services and system hardening.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">03</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 5.5L11 4v7H4V5.5zM13 3.7L20 2v9h-7V3.7zM4 13h7v7L4 18.5V13zM13 13h7v9l-7-1.7V13z"
+                                        stroke="currentColor"
+                                        stroke-width="1.3"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Windows Security</h3>
+                            <p>
+                                Endpoint controls, event visibility, account
+                                security and Active Directory concepts.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">04</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 5h16v14H4z"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M7 9l3 3-3 3M12 15h5"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>PowerShell</h3>
+                            <p>
+                                Windows administration, security inspection and
+                                task automation through scripting.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">05</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 3l8 3v6c0 4.7-3.1 7.8-8 9-4.9-1.2-8-4.3-8-9V6l8-3z"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M8.5 12l2.2 2.2 4.8-5"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Security Fundamentals</h3>
+                            <p>
+                                CIA triad, risk, access control, cryptography
+                                basics and secure-design principles.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">06</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="6"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M15.5 15.5L21 21M11 8v3l2 2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Threat Analysis</h3>
+                            <p>
+                                Identifying suspicious activity and studying
+                                attacker behaviour, intent and impact.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">07</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M3 17l4-4 3 2 5-7 6 4"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                    <path
+                                        d="M3 4v16h18"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Security Operations</h3>
+                            <p>
+                                Monitoring, alert triage, detection concepts and
+                                structured incident response.
+                            </p>
+                        </article>
+
+                        <article class="skill-card reveal interactive">
+                            <div class="skill-number">08</div>
+                            <div class="skill-icon">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 3a9 9 0 100 18 9 9 0 000-18z"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M12 7v5l3 2M7 5l-2-2M17 5l2-2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Continuous Learning</h3>
+                            <p>
+                                Documentation, technical labs and deliberate
+                                practice aimed at measurable progress.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="operations" data-scene="3">
+                <div class="chapter-shell">
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Chapter 04 // Mission telemetry
+                        </div>
+                        <h2 class="chapter-title reveal">
+                            Operator <span class="accent">profile</span>
+                        </h2>
+                        <p class="chapter-lead reveal">
+                            Current position, learning priorities and long-term
+                            direction presented as a live defensive-operations
+                            profile.
+                        </p>
+                    </header>
+
+                    <div class="operations-layout">
+                        <article class="hud-panel reveal">
+                            <div class="panel-label">Identity matrix</div>
+
+                            <div class="operator-profile">
+                                <div class="operator-field">
+                                    <span>Operator</span>
+                                    <strong>MD. Sadnan Haque</strong>
+                                </div>
+
+                                <div class="operator-field">
+                                    <span>Location</span>
+                                    <strong><em>Bangladesh</em></strong>
+                                </div>
+
+                                <div class="operator-field">
+                                    <span>Current focus</span>
+                                    <strong>Security analysis</strong>
+                                </div>
+
+                                <div class="operator-field">
+                                    <span>Learning mode</span>
+                                    <strong>Self-directed</strong>
+                                </div>
+
+                                <div class="operator-field">
+                                    <span>Target role</span>
+                                    <strong><em>SOC analyst</em></strong>
+                                </div>
+
+                                <div class="operator-field">
+                                    <span>Long-term goal</span>
+                                    <strong>Security expert</strong>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="hud-panel reveal">
+                            <div class="panel-label">Training telemetry</div>
+
+                            <div class="telemetry">
+                                <div class="telemetry-row">
+                                    <span>Networking</span>
+                                    <div class="telemetry-track">
+                                        <div
+                                            class="telemetry-fill"
+                                            style="--value: 74%"
+                                        ></div>
+                                    </div>
+                                    <span class="telemetry-value">Active</span>
+                                </div>
+
+                                <div class="telemetry-row">
+                                    <span>Linux</span>
+                                    <div class="telemetry-track">
+                                        <div
+                                            class="telemetry-fill"
+                                            style="--value: 68%"
+                                        ></div>
+                                    </div>
+                                    <span class="telemetry-value">Active</span>
+                                </div>
+
+                                <div class="telemetry-row">
+                                    <span>Analysis</span>
+                                    <div class="telemetry-track">
+                                        <div
+                                            class="telemetry-fill"
+                                            style="--value: 78%"
+                                        ></div>
+                                    </div>
+                                    <span class="telemetry-value"
+                                        >Priority</span
+                                    >
+                                </div>
+
+                                <div class="telemetry-row">
+                                    <span>Operations</span>
+                                    <div class="telemetry-track">
+                                        <div
+                                            class="telemetry-fill"
+                                            style="--value: 61%"
+                                        ></div>
+                                    </div>
+                                    <span class="telemetry-value"
+                                        >Training</span
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="activity-log">
+                                <div class="activity-row">
+                                    <span>Protocol 01</span>
+                                    <i class="activity-light"></i>
+                                    <span>Study security fundamentals</span>
+                                </div>
+
+                                <div class="activity-row">
+                                    <span>Protocol 02</span>
+                                    <i class="activity-light"></i>
+                                    <span
+                                        >Practise in controlled
+                                        environments</span
+                                    >
+                                </div>
+
+                                <div class="activity-row">
+                                    <span>Protocol 03</span>
+                                    <i class="activity-light"></i>
+                                    <span>Document findings and lessons</span>
+                                </div>
+
+                                <div class="activity-row">
+                                    <span>Protocol 04</span>
+                                    <i class="activity-light"></i>
+                                    <span>Repeat with greater complexity</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="roadmap" data-scene="4">
+                <div class="chapter-shell">
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Chapter 05 // Future trajectory
+                        </div>
+                        <h2 class="chapter-title reveal">
+                            The path <span class="accent">ahead</span>
+                        </h2>
+                        <p class="chapter-lead reveal">
+                            A deliberate progression from foundational analysis
+                            to advanced defensive operations and security
+                            engineering.
+                        </p>
+                    </header>
+
+                    <div class="roadmap reveal">
+                        <article
+                            class="roadmap-stage interactive"
+                            data-number="01"
+                        >
+                            <div class="roadmap-status">Now // Foundation</div>
+                            <h3>Security Analyst</h3>
+                            <p>
+                                Strengthen networking, operating-system
+                                security, analysis and technical investigation
+                                fundamentals.
+                            </p>
+                            <span
+                                class="roadmap-link"
+                                aria-hidden="true"
+                            ></span>
+                        </article>
+
+                        <article
+                            class="roadmap-stage interactive"
+                            data-number="02"
+                        >
+                            <div class="roadmap-status">Next // Operations</div>
+                            <h3>SOC Analyst</h3>
+                            <p>
+                                Develop practical ability in alert triage, log
+                                analysis, detection and incident-response
+                                workflows.
+                            </p>
+                            <span
+                                class="roadmap-link"
+                                aria-hidden="true"
+                            ></span>
+                        </article>
+
+                        <article
+                            class="roadmap-stage interactive"
+                            data-number="03"
+                        >
+                            <div class="roadmap-status">
+                                Then // Engineering
+                            </div>
+                            <h3>Security Engineer</h3>
+                            <p>
+                                Design, deploy and maintain security controls
+                                across systems, endpoints, identities and
+                                infrastructure.
+                            </p>
+                            <span
+                                class="roadmap-link"
+                                aria-hidden="true"
+                            ></span>
+                        </article>
+
+                        <article
+                            class="roadmap-stage interactive"
+                            data-number="04"
+                        >
+                            <div class="roadmap-status">Goal // Mastery</div>
+                            <h3>Cybersecurity Expert</h3>
+                            <p>
+                                Build broad defensive mastery while continuing
+                                to specialise, investigate and adapt as threats
+                                evolve.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter" id="values" data-scene="5">
+                <div class="chapter-shell">
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Chapter 06 // Core directives
+                        </div>
+                        <h2 class="chapter-title reveal">
+                            What drives the <span class="accent">mission</span>
+                        </h2>
+                        <p class="chapter-lead reveal">
+                            Technical knowledge matters, but lasting progress is
+                            built through disciplined thinking, focused
+                            execution and persistence.
+                        </p>
+                    </header>
+
+                    <div class="values-grid">
+                        <article class="value-card reveal interactive">
+                            <div class="value-symbol">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <circle
+                                        cx="11"
+                                        cy="11"
+                                        r="6"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M15.5 15.5L21 21M8 11h6M11 8v6"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Analytical</h3>
+                            <p>
+                                Break complex systems and incidents into smaller
+                                questions that can be investigated, tested and
+                                understood.
+                            </p>
+                        </article>
+
+                        <article class="value-card reveal interactive">
+                            <div class="value-symbol">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="8"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="4"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="1"
+                                        fill="currentColor"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Focused</h3>
+                            <p>
+                                Prioritise deep practice and long-term
+                                competence over shortcuts, distractions or
+                                superficial progress.
+                            </p>
+                        </article>
+
+                        <article class="value-card reveal interactive">
+                            <div class="value-symbol">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M4 15a8 8 0 111.8 3.2"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                    />
+                                    <path
+                                        d="M4 20v-5h5"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </div>
+                            <h3>Persistent</h3>
+                            <p>
+                                Continue learning through difficult concepts,
+                                failed attempts and the constant evolution of
+                                security technology.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chapter contact" id="contact" data-scene="6">
+                <div class="chapter-shell">
+                    <div class="activation-ring" aria-hidden="true"></div>
+
+                    <header class="chapter-header">
+                        <div class="eyebrow reveal">
+                            Final chapter // Connection protocol
+                        </div>
+
+                        <h2 class="chapter-title reveal">
+                            Let’s secure the <span class="accent">future</span>
+                        </h2>
+
+                        <p class="contact-quote reveal">
+                            “Security is not a product, but a process of
+                            continuous learning, careful analysis and
+                            disciplined improvement.”
+                        </p>
+
+                        <div class="contact-actions reveal">
+                            <a
+                                class="cyber-button interactive"
+                                href="mailto:sadnanhaque999@gmail.com"
+                            >
+                                <svg
+                                    class="button-icon"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M3 5h18v14H3V5z"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    />
+                                    <path
+                                        d="M4 6l8 7 8-7"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                                Send secure message
+                            </a>
+
+                            <a
+                                class="cyber-button secondary interactive"
+                                href="#hero"
+                            >
+                                Return to command
+                            </a>
+                        </div>
+
+                        <div class="channel-data reveal">
+                            <span><i></i> Channel online</span>
+                            <span><i></i> Bangladesh</span>
+                            <span
+                                ><i></i> Open to cybersecurity
+                                opportunities</span
+                            >
+                        </div>
+                    </header>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>MD. Sadnan Haque // Cyber Operations Portfolio</span>
+            <span><strong>System active</strong> // © 2026</span>
+        </footer>
+
+        <button
+            class="scroll-top-button interactive"
+            id="scrollTopButton"
+            aria-label="Scroll to top"
+            title="Scroll to top"
+            disabled
+        >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                    d="M12 19V5M6 11l6-6 6 6"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        </button>
+
+        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+        <script src="./script.js"></script>
+    </body>
+</html>
