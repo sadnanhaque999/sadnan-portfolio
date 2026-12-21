@@ -1820,3 +1820,615 @@ footer strong {
         opacity: 0.45;
     }
 }
+
+/* ==========================================
+   CINEMATIC PORTFOLIO REDESIGN
+   MD. SADNAN HAQUE
+   ========================================== */
+
+:root {
+    --red: #ff303b;
+    --red-glow: rgba(255, 48, 59, 0.22);
+    --bg: #050507;
+    --surface: #0c0c10;
+    --surface-light: #121217;
+    --text: #f5f5f7;
+    --muted: #a1a1aa;
+    --line: rgba(255, 255, 255, 0.09);
+}
+
+/* Global atmosphere */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 75% 15%,
+            rgba(120, 10, 20, 0.12),
+            transparent 42%
+        ),
+        #050507;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--red);
+    color: white;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Cinematic background */
+
+#scene {
+    opacity: 0.65;
+    filter: saturate(0.8);
+}
+
+.vignette {
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 20%,
+            rgba(0, 0, 0, 0.42) 100%
+        );
+    pointer-events: none;
+}
+
+.noise {
+    opacity: 0.025;
+    pointer-events: none;
+}
+
+.scanlines {
+    opacity: 0.045;
+    pointer-events: none;
+}
+
+/* Navigation */
+
+.site-header {
+    height: 82px;
+    padding-inline: clamp(22px, 6vw, 100px);
+    background: rgba(5, 5, 7, 0.78);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.identity {
+    gap: 13px;
+}
+
+.identity-mark {
+    width: 42px;
+    filter: drop-shadow(0 0 10px var(--red-glow));
+}
+
+.identity-copy strong {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+}
+
+.identity-copy span {
+    color: var(--muted);
+    letter-spacing: 0.15em;
+}
+
+.desktop-nav {
+    gap: clamp(15px, 2.2vw, 34px);
+}
+
+.desktop-nav a {
+    position: relative;
+    color: #aaaab2;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    transition: color 0.25s ease;
+}
+
+.desktop-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -9px;
+    left: 0;
+    height: 1px;
+    background: var(--red);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.desktop-nav a:hover {
+    color: white;
+}
+
+.desktop-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* Hero */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 180px;
+    background: linear-gradient(
+        transparent,
+        rgba(5, 5, 7, 0.9)
+    );
+    content: "";
+    pointer-events: none;
+}
+
+.hero .chapter-shell {
+    position: relative;
+    z-index: 2;
+    gap: clamp(35px, 6vw, 100px);
+}
+
+.hero h1 {
+    max-width: 850px;
+    font-size: clamp(58px, 8.2vw, 112px);
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+    text-shadow: 0 10px 60px rgba(0, 0, 0, 0.5);
+}
+
+.hero h1 span {
+    color: var(--red);
+    text-shadow: 0 0 35px var(--red-glow);
+}
+
+.hero-role {
+    margin-top: 23px;
+    color: #e2e2e7;
+    font-size: clamp(12px, 1.2vw, 15px);
+    letter-spacing: 0.16em;
+}
+
+.hero-description {
+    max-width: 560px;
+    color: #a8a8b2;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.hero-status {
+    display: inline-flex;
+    width: fit-content;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 48, 59, 0.2);
+    background: rgba(255, 48, 59, 0.055);
+    color: #e3c4c6;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+}
+
+.status-pulse {
+    box-shadow: 0 0 12px var(--red);
+}
+
+/* Buttons */
+
+.cyber-button {
+    min-height: 52px;
+    padding: 0 25px;
+    border: 1px solid var(--red);
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.cyber-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 48, 59, 0.2);
+}
+
+.cyber-button.secondary {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.035);
+    color: white;
+}
+
+.cyber-button.secondary:hover {
+    border-color: var(--red);
+    background: rgba(255, 48, 59, 0.08);
+}
+
+/* Hero interface */
+
+.target-interface {
+    border-color: rgba(255, 48, 59, 0.2);
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 48, 59, 0.08),
+            transparent 65%
+        );
+    filter: drop-shadow(0 0 25px rgba(255, 48, 59, 0.07));
+}
+
+.target-center {
+    border-color: rgba(255, 48, 59, 0.45);
+    background: rgba(10, 10, 14, 0.8);
+    box-shadow:
+        0 0 35px rgba(255, 48, 59, 0.1),
+        inset 0 0 25px rgba(255, 48, 59, 0.05);
+}
+
+.target-center strong {
+    color: var(--red);
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+/* Sections */
+
+.chapter {
+    position: relative;
+    padding-block: clamp(110px, 13vw, 180px);
+}
+
+.chapter:nth-child(even) {
+    background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.018),
+        transparent 55%
+    );
+}
+
+.chapter-header {
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+}
+
+.chapter-title {
+    max-width: 900px;
+    margin-top: 22px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.chapter-title .accent {
+    color: var(--red);
+}
+
+.chapter-lead {
+    max-width: 650px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Timeline */
+
+.timeline-item {
+    padding-block: 20px;
+}
+
+.timeline-copy {
+    padding: 27px 30px;
+    border: 1px solid var(--line);
+    background: rgba(15, 15, 19, 0.7);
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.timeline-item:hover .timeline-copy {
+    border-color: rgba(255, 48, 59, 0.4);
+    background: rgba(255, 48, 59, 0.035);
+    transform: translateX(5px);
+}
+
+.timeline-index {
+    color: var(--red);
+    letter-spacing: 0.16em;
+}
+
+.timeline-copy h3 {
+    margin-top: 13px;
+    color: white;
+    font-size: 23px;
+}
+
+.timeline-copy p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+/* Skills */
+
+.skill-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 240px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    background: linear-gradient(
+        145deg,
+        rgba(20, 20, 25, 0.9),
+        rgba(8, 8, 11, 0.95)
+    );
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.skill-card::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 0;
+    background: var(--red);
+    content: "";
+    transition: height 0.35s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255, 48, 59, 0.4);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+}
+
+.skill-card:hover::after {
+    height: 100%;
+}
+
+.skill-number {
+    color: rgba(255, 48, 59, 0.65);
+}
+
+.skill-icon {
+    color: var(--red);
+}
+
+.skill-card h3 {
+    margin-top: 20px;
+    color: white;
+    font-size: 20px;
+}
+
+.skill-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Operations */
+
+.operator-profile,
+.operations-layout {
+    gap: 25px;
+}
+
+.operator-profile {
+    border: 1px solid var(--line);
+    background: rgba(15, 15, 19, 0.8);
+}
+
+.telemetry-row {
+    border-bottom: 1px solid var(--line);
+}
+
+.telemetry-row:last-child {
+    border-bottom: 0;
+}
+
+/* Roadmap */
+
+.roadmap-stage {
+    position: relative;
+    padding: 35px 28px;
+    border-color: var(--line);
+    background: rgba(13, 13, 17, 0.85);
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.roadmap-stage:hover {
+    background: rgba(255, 48, 59, 0.045);
+    border-color: rgba(255, 48, 59, 0.4);
+}
+
+.roadmap-stage h3 {
+    color: white;
+}
+
+.roadmap-stage p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+/* Values */
+
+.value-card {
+    padding: 40px 28px;
+    border: 1px solid var(--line);
+    background: rgba(13, 13, 17, 0.8);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 48, 59, 0.4);
+}
+
+.value-card h3 {
+    color: white;
+}
+
+.value-card p {
+    color: var(--muted);
+    line-height: 1.85;
+}
+
+/* Contact */
+
+.contact {
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 48, 59, 0.07),
+            transparent 65%
+        );
+}
+
+.contact .chapter-title {
+    letter-spacing: -0.05em;
+}
+
+.contact-quote {
+    color: #bdbdc5;
+    line-height: 1.9;
+}
+
+.activation-ring {
+    opacity: 0.65;
+}
+
+.channel-data {
+    color: #aaaab2;
+}
+
+/* Progress rail */
+
+.progress-dot {
+    border-color: rgba(255, 255, 255, 0.3);
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.progress-dot.active,
+.progress-dot:hover {
+    border-color: var(--red);
+    background: var(--red);
+    box-shadow: 0 0 15px var(--red-glow);
+}
+
+/* Scroll button */
+
+.scroll-top-button {
+    border-color: rgba(255, 48, 59, 0.3);
+    background: rgba(10, 10, 14, 0.9);
+    border-radius: 50%;
+}
+
+/* Footer */
+
+footer {
+    border-top: 1px solid var(--line);
+    background: #050507;
+    color: #85858f;
+}
+
+footer strong {
+    color: var(--red);
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 5px;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 820px) {
+    .hero h1 {
+        font-size: clamp(54px, 12vw, 85px);
+    }
+
+    .chapter {
+        padding-block: 105px;
+    }
+
+    .chapter-header {
+        margin-bottom: 42px;
+    }
+
+    .hero-interface {
+        opacity: 0.22;
+    }
+}
+
+@media (max-width: 590px) {
+    .site-header {
+        background: rgba(5, 5, 7, 0.94);
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 14vw, 72px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .chapter-title {
+        font-size: clamp(38px, 11vw, 54px);
+    }
+
+    .skill-card {
+        min-height: 205px;
+    }
+
+    .timeline-copy {
+        padding: 23px 20px;
+    }
+
+    footer {
+        font-size: 8px;
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
