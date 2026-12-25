@@ -259,7 +259,11 @@
             240,
         );
 
-        camera.position.set(0, 0, 18);
+        camera.position.set(
+    0,
+    0,
+    window.innerWidth <= 768 ? 26 : 18
+);
 
         world = new THREE.Group();
         scene.add(world);
