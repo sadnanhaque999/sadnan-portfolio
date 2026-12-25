@@ -232,6 +232,8 @@
     let globe;
     let globeGroup;
     let energyRings;
+    let saturn;
+    let floatingBlocks;
     let finalShield;
     let city;
     let animationFrame;
@@ -294,6 +296,8 @@
 
         createParticles();
         createGlobe();
+        createSaturn();
+        createFloatingBlocks();
         createEnergyTunnel();
         createCyberCity();
         createFinalShield();
@@ -472,6 +476,99 @@
             ring.rotation.z = index * 0.19;
             ring.scale.y = 0.62;
             energyRings.add(ring);
+        }
+    }
+
+    function createSaturn() {
+        saturn = new THREE.Group();
+        saturn.position.set(-6.5, 6, -15);
+        saturn.rotation.set(0.9, 0.15, -0.25);
+        world.add(saturn);
+
+        const planet = new THREE.Mesh(
+            new THREE.SphereGeometry(1.05, 24, 18),
+            new THREE.MeshBasicMaterial({
+                color: 0x8d111b,
+                transparent: true,
+                opacity: 0.82,
+            }),
+        );
+        saturn.add(planet);
+
+        const atmosphere = new THREE.Mesh(
+            new THREE.SphereGeometry(1.13, 24, 18),
+            new THREE.MeshBasicMaterial({
+                color: 0xff303a,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.22,
+                blending: THREE.AdditiveBlending,
+            }),
+        );
+        saturn.add(atmosphere);
+
+        [1.55, 1.9, 2.25].forEach((radius, index) => {
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(
+                    radius,
+                    index === 1 ? 0.055 : 0.025,
+                    6,
+                    80,
+                ),
+                new THREE.MeshBasicMaterial({
+                    color: index === 1 ? 0xff3b45 : 0xb51e28,
+                    transparent: true,
+                    opacity: index === 1 ? 0.66 : 0.38,
+                    blending: THREE.AdditiveBlending,
+                }),
+            );
+            saturn.add(ring);
+        });
+    }
+
+    function createFloatingBlocks() {
+        floatingBlocks = new THREE.Group();
+        world.add(floatingBlocks);
+
+        const count = window.innerWidth < 700 ? 22 : 38;
+        for (let index = 0; index < count; index++) {
+            const size = 0.12 + Math.random() * 0.24;
+            const geometry = new THREE.BoxGeometry(size, size, size);
+            const block = new THREE.Group();
+            const fill = new THREE.Mesh(
+                geometry,
+                new THREE.MeshBasicMaterial({
+                    color: index % 4 === 0 ? 0xff303a : 0x9f1822,
+                    transparent: true,
+                    opacity: 0.22 + Math.random() * 0.28,
+                }),
+            );
+            const edges = new THREE.LineSegments(
+                new THREE.EdgesGeometry(geometry),
+                new THREE.LineBasicMaterial({
+                    color: 0xff424b,
+                    transparent: true,
+                    opacity: 0.56,
+                    blending: THREE.AdditiveBlending,
+                }),
+            );
+
+            block.add(fill, edges);
+            block.position.set(
+                (Math.random() - 0.5) * 28,
+                (Math.random() - 0.5) * 18,
+                4 - Math.random() * 78,
+            );
+            block.rotation.set(
+                Math.random() * Math.PI,
+                Math.random() * Math.PI,
+                Math.random() * Math.PI,
+            );
+            block.userData.floatOffset = Math.random() * Math.PI * 2;
+            block.userData.floatSpeed = 0.25 + Math.random() * 0.7;
+            block.userData.baseY = block.position.y;
+            block.userData.spin = 0.0015 + Math.random() * 0.003;
+            floatingBlocks.add(block);
         }
     }
 
@@ -663,6 +760,25 @@
             globeGroup.rotation.y = elapsed * 0.085;
             globeGroup.rotation.x = Math.sin(elapsed * 0.3) * 0.08;
             globeGroup.position.y = 0.2 + Math.sin(elapsed * 0.55) * 0.22;
+        }
+
+        if (saturn) {
+            saturn.rotation.y = 0.15 + Math.sin(elapsed * 0.18) * 0.12;
+            saturn.position.y = 6 + Math.sin(elapsed * 0.42) * 0.28;
+        }
+
+        if (floatingBlocks) {
+            floatingBlocks.children.forEach((block) => {
+                block.position.y =
+                    block.userData.baseY +
+                    Math.sin(
+                        elapsed * block.userData.floatSpeed +
+                            block.userData.floatOffset,
+                    ) *
+                        0.32;
+                block.rotation.x += block.userData.spin;
+                block.rotation.y += block.userData.spin * 0.8;
+            });
         }
 
         if (energyRings) {
