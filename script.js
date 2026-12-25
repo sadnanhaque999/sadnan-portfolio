@@ -229,9 +229,13 @@
 
     const pointerTarget = { x: 0, y: 0 };
     const pointerCurrent = { x: 0, y: 0 };
-    const cameraTarget = new THREE.Vector3(0, 0, 18);
-    const cameraLookTarget = new THREE.Vector3(0, 0, 0);
-    const clock = new THREE.Clock();
+    const cameraTarget = window.THREE
+        ? new THREE.Vector3(0, 0, 18)
+        : null;
+    const cameraLookTarget = window.THREE
+        ? new THREE.Vector3(0, 0, 0)
+        : null;
+    const clock = window.THREE ? new THREE.Clock() : null;
 
     function initialiseScene() {
         if (!window.THREE) return;
