@@ -12,6 +12,9 @@
         />
         <meta name="author" content="MD. Sadnan Haque" />
         <meta name="theme-color" content="#030304" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://sadnanhaque999.github.io/sadnan-portfolio/" />
 
         <meta
             property="og:title"
@@ -25,15 +28,6 @@
 
         <title>MD. Sadnan Haque | Cyber Operations</title>
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
-            rel="stylesheet"
-            media="print"
-            onload="this.media = 'all'"
-        />
-
         <link
             rel="icon"
             href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 70'%3E%3Cpath d='M32 4L58 14V34C58 50 48 61 32 67C16 61 6 50 6 34V14Z' fill='%23030304' stroke='%23ff2f38' stroke-width='3'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='22' font-weight='bold' fill='%23ff2f38' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E"
@@ -43,6 +37,7 @@
     </head>
 
     <body class="locked">
+        <a class="skip-link" href="#main-content">Skip to content</a>
         <div
             class="loading-screen"
             id="loader"
@@ -202,7 +197,7 @@
             ></button>
         </aside>
 
-        <main>
+        <main id="main-content">
             <section class="chapter hero" id="hero" data-scene="0">
                 <div class="chapter-shell">
                     <div class="hero-copy">
@@ -1023,25 +1018,26 @@
                                 Return to command
                             </a>
                         </div>
-<div class="contact-actions reveal">
-    <a
-        class="cyber-button secondary interactive"
-        href="https://www.facebook.com/mollik.sabit"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        Facebook
-    </a>
+                        <div class="contact-actions reveal">
+                            <a
+                                class="cyber-button secondary interactive"
+                                href="https://github.com/sadnanhaque999"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Visit Sadnan Haque's GitHub profile"
+                            >
+                                GitHub
+                            </a>
 
-    <a
-        class="cyber-button secondary interactive"
-        href="https://www.instagram.com/sadnanshh/"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        Instagram
-    </a>
-</div>
+                            <a
+                                class="cyber-button secondary interactive"
+                                href="https://www.instagram.com/sadnanshh/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Instagram
+                            </a>
+                        </div>
                         <div class="channel-data reveal">
                             <span><i></i> Channel online</span>
                             <span><i></i> Bangladesh</span>
@@ -1057,7 +1053,7 @@
 
         <footer>
             <span>MD. Sadnan Haque // Cyber Operations Portfolio</span>
-            <span><strong>System active</strong> // © 2026</span>
+            <span><strong>System active</strong> // © <span id="copyrightYear">2026</span></span>
         </footer>
 
         <button
@@ -1077,8 +1073,6 @@
                 />
             </svg>
         </button>
-
-        <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
         <script src="./script.js"></script>
     </body>

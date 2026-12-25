@@ -14,6 +14,11 @@
     const menuButton = document.getElementById("menuButton");
     const navigation = document.getElementById("navigation");
     const scrollTopButton = document.getElementById("scrollTopButton");
+    const copyrightYear = document.getElementById("copyrightYear");
+
+    if (copyrightYear) {
+        copyrightYear.textContent = String(new Date().getFullYear());
+    }
 
     const loaderMessages = [
         "Booting encrypted interface",
@@ -133,12 +138,14 @@
         if (window.innerWidth > 820) toggleMenu(true);
     });
 
-    scrollTopButton.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
+    if (scrollTopButton) {
+        scrollTopButton.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: reducedMotion ? "auto" : "smooth",
+            });
         });
-    });
+    }
 
     document.querySelectorAll(".progress-dot").forEach((dot) => {
         dot.addEventListener("click", () => {
@@ -161,8 +168,10 @@
         const scrollProgress = scrollY / pageHeight;
 
         header.classList.toggle("scrolled", scrollY > 40);
-        scrollTopButton.classList.toggle("visible", scrollY > 300);
-        scrollTopButton.disabled = scrollY <= 300;
+        if (scrollTopButton) {
+            scrollTopButton.classList.toggle("visible", scrollY > 300);
+            scrollTopButton.disabled = scrollY <= 300;
+        }
 
         let activeIndex = 0;
         let smallestDistance = Infinity;

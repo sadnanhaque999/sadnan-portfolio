@@ -11,8 +11,8 @@
     --line: rgba(255, 47, 56, 0.25);
     --line-soft: rgba(255, 255, 255, 0.08);
     --shadow: 0 0 38px rgba(255, 47, 56, 0.18);
-    --display: "Chakra Petch", sans-serif;
-    --body: "Inter", sans-serif;
+    --display: "Arial Narrow", "Segoe UI", sans-serif;
+    --body: "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -41,6 +41,23 @@ body.locked {
 
 body.menu-open {
     overflow: hidden;
+}
+
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 10000;
+    padding: 10px 14px;
+    border: 1px solid var(--red);
+    background: var(--bg);
+    color: var(--white);
+    font: 600 12px/1 var(--body);
+    transform: translateY(-160%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
 }
 
 button,
