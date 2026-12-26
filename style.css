@@ -2786,3 +2786,443 @@ button:focus-visible {
         font-size: 7.5px;
     }
 }
+
+
+.sadnan-ai {
+    --ai-cyan: #00ffff;
+    --ai-purple: #8b5cf6;
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 120;
+    font-family: var(--body);
+}
+
+.sadnan-ai__launcher,
+.sadnan-ai__panel {
+    border: 1px solid rgba(0, 255, 255, 0.45);
+    color: #f5f5f7;
+    background:
+        radial-gradient(ellipse at 100% 0, rgba(139, 92, 246, 0.13), transparent 44%),
+        rgba(7, 8, 13, 0.96);
+    box-shadow:
+        0 0 25px rgba(0, 255, 255, 0.1),
+        0 18px 55px rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+.sadnan-ai__launcher {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 17px;
+    border-radius: 999px;
+    color: var(--ai-cyan);
+    cursor: pointer;
+    font: 600 11px/1 var(--display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: sadnanAiGlow 3.2s ease-in-out infinite;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.sadnan-ai__launcher:hover {
+    border-color: var(--ai-cyan);
+    box-shadow: 0 0 28px rgba(0, 255, 255, 0.24), 0 18px 55px rgba(0, 0, 0, 0.5);
+    transform: translateY(-3px);
+}
+
+.sadnan-ai__launcher:focus-visible,
+.sadnan-ai__icon-button:focus-visible,
+.sadnan-ai__send:focus-visible,
+.sadnan-ai__suggestions button:focus-visible {
+    outline: 2px solid var(--ai-cyan);
+    outline-offset: 3px;
+}
+
+.sadnan-ai__launcher svg {
+    width: 25px;
+    height: 25px;
+}
+
+.sadnan-ai__panel {
+    position: absolute;
+    right: 0;
+    bottom: 76px;
+    display: flex;
+    width: min(390px, calc(100vw - 32px));
+    height: min(650px, calc(100dvh - 116px));
+    min-height: 330px;
+    flex-direction: column;
+    overflow: hidden;
+    border-color: rgba(0, 255, 255, 0.32);
+    border-radius: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.98);
+    transform-origin: bottom right;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+    visibility: hidden;
+}
+
+.sadnan-ai.is-open .sadnan-ai__panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.sadnan-ai.is-open .sadnan-ai__launcher {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85);
+    visibility: hidden;
+}
+
+.sadnan-ai__header {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.14);
+    background: linear-gradient(110deg, rgba(0, 255, 255, 0.06), transparent 62%);
+}
+
+.sadnan-ai__brand,
+.sadnan-ai__header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.sadnan-ai__brand {
+    min-width: 0;
+    gap: 11px;
+}
+
+.sadnan-ai__avatar {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgba(0, 255, 255, 0.35);
+    border-radius: 12px;
+    color: var(--ai-cyan);
+    background: rgba(0, 255, 255, 0.055);
+    box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.06);
+}
+
+.sadnan-ai__avatar svg {
+    width: 27px;
+    height: 27px;
+}
+
+.sadnan-ai__brand strong,
+.sadnan-ai__brand small {
+    display: block;
+}
+
+.sadnan-ai__brand strong {
+    color: var(--ai-cyan);
+    font: 700 13px/1.3 var(--display);
+    letter-spacing: 0.12em;
+}
+
+.sadnan-ai__brand small {
+    max-width: 220px;
+    margin-top: 3px;
+    overflow: hidden;
+    color: #a1a1aa;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sadnan-ai__header-actions {
+    gap: 4px;
+}
+
+.sadnan-ai__icon-button,
+.sadnan-ai__send {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #a1a1aa;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        color 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
+}
+
+.sadnan-ai__icon-button {
+    width: 34px;
+    height: 34px;
+}
+
+.sadnan-ai__icon-button:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--ai-cyan);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sadnan-ai__icon-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.sadnan-ai__messages {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    padding: 17px 14px 12px;
+    overscroll-behavior: contain;
+    scrollbar-color: rgba(0, 255, 255, 0.35) transparent;
+    scrollbar-width: thin;
+}
+
+.sadnan-ai__message {
+    max-width: 89%;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px 13px 13px;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.045);
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    animation: sadnanAiMessageIn 0.2s ease both;
+}
+
+.sadnan-ai__message--user {
+    align-self: flex-end;
+    border-color: rgba(139, 92, 246, 0.28);
+    border-radius: 13px 4px 13px 13px;
+    color: #f3edff;
+    background: rgba(139, 92, 246, 0.13);
+}
+
+.sadnan-ai__message a {
+    color: var(--ai-cyan);
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 255, 255, 0.45);
+    text-underline-offset: 2px;
+}
+
+.sadnan-ai__message a:hover {
+    text-decoration-color: currentColor;
+}
+
+.sadnan-ai__typing {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px 13px 13px;
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.sadnan-ai__typing span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--ai-cyan);
+    animation: sadnanAiDots 1s ease-in-out infinite;
+}
+
+.sadnan-ai__typing span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.sadnan-ai__typing span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.sadnan-ai__suggestions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0 14px 12px;
+}
+
+.sadnan-ai__suggestions[hidden] {
+    display: none;
+}
+
+.sadnan-ai__suggestions button {
+    padding: 7px 9px;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 999px;
+    color: #c3fafa;
+    background: rgba(0, 255, 255, 0.045);
+    cursor: pointer;
+    font-size: 10px;
+    line-height: 1;
+    transition:
+        border-color 0.18s ease,
+        background 0.18s ease;
+}
+
+.sadnan-ai__suggestions button:hover {
+    border-color: rgba(0, 255, 255, 0.65);
+    background: rgba(0, 255, 255, 0.1);
+}
+
+.sadnan-ai__form {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0 12px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    background: rgba(0, 0, 0, 0.38);
+    transition: border-color 0.18s ease;
+}
+
+.sadnan-ai__form:focus-within {
+    border-color: rgba(0, 255, 255, 0.55);
+}
+
+.sadnan-ai__form textarea {
+    width: 100%;
+    min-height: 24px;
+    max-height: 100px;
+    resize: none;
+    border: 0;
+    outline: 0;
+    color: #f4f4f5;
+    background: transparent;
+    font: 400 12px/1.55 var(--body);
+}
+
+.sadnan-ai__form textarea::placeholder {
+    color: #777780;
+}
+
+.sadnan-ai__send {
+    width: 34px;
+    height: 34px;
+    border-color: rgba(0, 255, 255, 0.28);
+    color: var(--ai-cyan);
+    background: rgba(0, 255, 255, 0.08);
+}
+
+.sadnan-ai__send:hover:not(:disabled) {
+    border-color: var(--ai-cyan);
+    background: rgba(0, 255, 255, 0.15);
+}
+
+.sadnan-ai__send:disabled {
+    cursor: wait;
+    opacity: 0.45;
+}
+
+.sadnan-ai__send svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sadnan-ai__disclaimer {
+    flex: 0 0 auto;
+    padding: 8px 12px 11px;
+    color: #73737d;
+    font-size: 9px;
+    text-align: center;
+}
+
+.sadnan-ai__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+@keyframes sadnanAiGlow {
+    0%,
+    100% {
+        box-shadow: 0 0 18px rgba(0, 255, 255, 0.08), 0 18px 55px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 26px rgba(0, 255, 255, 0.19), 0 18px 55px rgba(0, 0, 0, 0.5);
+    }
+}
+
+@keyframes sadnanAiMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sadnanAiDots {
+    0%,
+    60%,
+    100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 590px) {
+    .sadnan-ai {
+        right: max(12px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+    }
+
+    .sadnan-ai__panel {
+        width: min(430px, calc(100vw - 24px));
+        height: min(650px, calc(100dvh - 92px));
+        min-height: min(320px, calc(100dvh - 92px));
+        bottom: 70px;
+    }
+
+    .sadnan-ai__launcher {
+        min-height: 52px;
+        padding-inline: 14px;
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sadnan-ai__launcher,
+    .sadnan-ai__message,
+    .sadnan-ai__typing span {
+        animation: none;
+    }
+}

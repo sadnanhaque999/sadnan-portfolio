@@ -18,6 +18,7 @@
         <meta name="theme-color" content="#030304" />
         <meta name="color-scheme" content="dark" />
         <meta name="robots" content="index, follow" />
+        <meta name="sadnan-ai-api" content="" />
         <link rel="canonical" href="https://sadnanhaque999.github.io/sadnan-portfolio/" />
 
         <meta
@@ -1116,7 +1117,72 @@
             </svg>
         </button>
 
+        <div class="sadnan-ai" id="sadnanAi">
+            <section
+                class="sadnan-ai__panel"
+                id="sadnanAiPanel"
+                role="dialog"
+                aria-labelledby="sadnanAiTitle"
+                aria-modal="false"
+                aria-hidden="true"
+                inert
+            >
+                <header class="sadnan-ai__header">
+                    <div class="sadnan-ai__brand">
+                        <span class="sadnan-ai__avatar" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none">
+                                <path d="M10 12a6 6 0 0 1 12 0v9a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-9Z" stroke="currentColor" stroke-width="1.7" />
+                                <path d="M16 5V3m-9 9H5m22 0h-2M13 16h.01M19 16h.01M13 20h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <span>
+                            <strong id="sadnanAiTitle">SADNAN AI</strong>
+                            <small>Personal Cybersecurity Assistant</small>
+                        </span>
+                    </div>
+                    <div class="sadnan-ai__header-actions">
+                        <button class="sadnan-ai__icon-button" id="sadnanAiClear" type="button" aria-label="Clear conversation" title="Clear conversation">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <button class="sadnan-ai__icon-button" id="sadnanAiClose" type="button" aria-label="Close chat" title="Close chat">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+                <div class="sadnan-ai__messages" id="sadnanAiMessages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Chat messages"></div>
+                <div class="sadnan-ai__suggestions" id="sadnanAiSuggestions" aria-label="Suggested questions">
+                    <button type="button">About Sadnan</button>
+                    <button type="button">View projects</button>
+                    <button type="button">Technical skills</button>
+                    <button type="button">Career goals</button>
+                    <button type="button">Contact Sadnan</button>
+                </div>
+                <form class="sadnan-ai__form" id="sadnanAiForm">
+                    <label class="sadnan-ai__sr-only" for="sadnanAiInput">Message SADNAN AI</label>
+                    <textarea id="sadnanAiInput" name="message" rows="1" maxlength="1500" placeholder="Ask about Sadnan..." required></textarea>
+                    <button class="sadnan-ai__send" id="sadnanAiSend" type="submit" aria-label="Send message" title="Send message">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+                <p class="sadnan-ai__disclaimer">AI assistant · Please don't share sensitive information</p>
+            </section>
+            <button class="sadnan-ai__launcher" id="sadnanAiLauncher" type="button" aria-label="Open SADNAN AI chat" aria-expanded="false" aria-controls="sadnanAiPanel">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M10 12a6 6 0 0 1 12 0v9a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-9Z" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M16 5V3m-9 9H5m22 0h-2M13 16h.01M19 16h.01M13 20h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                <span>Ask SADNAN AI</span>
+            </button>
+        </div>
+
         <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
         <script src="./script.js"></script>
+        <script src="./chatbot.js" defer></script>
     </body>
 </html>
