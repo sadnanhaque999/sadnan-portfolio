@@ -42,31 +42,26 @@ Email: sadnanhaque999@gmail.com
 
 ## 🤖 SADNAN AI Chatbot
 
-The portfolio includes a lightweight, browser-based chat interface and a separate Cloudflare Worker API. The browser sends the current conversation to the Worker; the Worker adds verified portfolio facts and securely calls OpenAI's documented [Chat Completions API](https://platform.openai.com/docs/api-reference/chat/create). The portfolio remains a static GitHub Pages site. Chat history stays in the current browser session and is not stored by this project on a server.
+The portfolio includes a lightweight, browser-based chat interface and the existing Cloudflare Worker API. The browser sends the current conversation to `/api/chat`; the Worker adds verified portfolio facts and calls Cloudflare Workers AI using the `@cf/meta/llama-3.1-8b-instruct` model. Chat history stays in the current browser session and is not stored by this project on a server.
 
 The portfolio does not list separate cybersecurity projects, education details, certifications, work experience, or named security tools. SADNAN AI is instructed to say when information is not listed rather than inventing it.
 
 ### Configure and deploy the AI API
 
-1. Create an OpenAI API key and review the current [OpenAI API pricing](https://openai.com/api/pricing/). API usage is billed separately and is not assumed to be free.
-2. Install/use the [Cloudflare Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) and authenticate with `npx wrangler login`.
-3. From the repository's `worker` directory, save the provider key as a Worker secret and deploy:
+The Worker AI binding is configured in `worker/wrangler.toml`. No OpenAI key, provider API key, or other AI secret is needed. Workers AI has a free daily allocation (currently 10,000 Neurons/day); quotas and availability depend on the Cloudflare account and plan. Keep the account on the Cloudflare Workers Free plan to avoid paid overage, and check Cloudflare's current [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) before deployment. Cloudflare enforces its daily free allowance.
 
-   ```sh
-   npx wrangler secret put OPENAI_API_KEY
-   npx wrangler deploy
-   ```
+From the repository's `worker` directory, authenticate if needed and deploy the existing Worker:
 
-   The Worker model (`gpt-4o-mini`), allowed GitHub Pages origin, and per-IP limit (10 requests per minute) are in `worker/wrangler.toml`. Adjust `ALLOWED_ORIGINS` there if the site uses another origin. The Worker also limits each request to 16 KB, 10 conversation messages, 1,500 characters per visitor message, and 450 generated tokens.
-4. Copy the deployed Worker URL and set the `sadnan-ai-api` meta tag in `index.html` to its `/api/chat` endpoint. For example:
+```sh
+npx wrangler whoami
+npx wrangler deploy
+```
 
-   ```html
-   <meta name="sadnan-ai-api" content="https://sadnan-ai-api.YOUR-SUBDOMAIN.workers.dev/api/chat" />
-   ```
+The Worker model, Workers AI binding, allowed GitHub Pages origin, and per-IP limit (10 requests per minute) are configured in `worker/wrangler.toml` and `worker/src/index.mjs`. The Worker also limits each request to 16 KB, 10 conversation messages, 1,500 characters per visitor message, and 450 generated tokens. These request limits control individual calls; Cloudflare's daily Neurons quota controls free-tier usage.
 
-5. Publish the updated static site to GitHub Pages. Until the endpoint is configured, the chat reports that its secure AI service is not configured; it does not simulate AI responses.
+The static site endpoint remains configured through the `sadnan-ai-api` meta tag in the repository-root `index.html`. No website deployment or visual change is needed when only changing the Worker backend.
 
-Cloudflare Worker usage and OpenAI token usage may incur charges depending on the selected plans and current pricing. Check both providers' pricing and usage dashboards before launch. The rate limit helps control costs but is not authentication; the endpoint is public, and its origin check is a browser restriction rather than a secret.
+The rate limit and origin check do not authenticate visitors; the endpoint is public. The origin restriction is a browser CORS control, not a secret.
 
 ### Test locally
 
@@ -76,7 +71,7 @@ Run the API tests with Node.js (no project dependencies are required):
 node --test worker/test/index.test.mjs
 ```
 
-For an end-to-end local chat test, create `worker/.dev.vars` (this file is ignored by Git) with `OPENAI_API_KEY=your-key`, temporarily add the static site's local origin such as `http://localhost:8000` to `ALLOWED_ORIGINS` in `worker/wrangler.toml`, and run `npx wrangler dev` from `worker`. Serve the site on that origin and temporarily set the meta tag to `http://localhost:8787/api/chat`. Restore the production origin and Worker URL before publishing. Requests are sent to OpenAI; do not enter sensitive information.
+For an end-to-end local chat test, temporarily add the static site's local origin such as `http://localhost:8000` to `ALLOWED_ORIGINS` in `worker/wrangler.toml`, and run `npx wrangler dev` from `worker`. Serve the site on that origin and temporarily set the meta tag to `http://localhost:8787/api/chat`. Restore the production origin and Worker URL before publishing.
 
 ## 🌟 Portfolio Features
 

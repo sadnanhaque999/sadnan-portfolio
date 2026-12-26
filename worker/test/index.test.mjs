@@ -1,19 +1,17 @@
 import assert from "node:assert/strict";
-import { afterEach, test } from "node:test";
+import { test } from "node:test";
 import worker from "../src/index.mjs";
 
 const origin = "https://sadnanhaque999.github.io";
-const originalFetch = globalThis.fetch;
 
-afterEach(() => {
-    globalThis.fetch = originalFetch;
-});
-
-function makeEnv({ allowed = origin, rateLimit = async () => ({ success: true }) } = {}) {
+function makeEnv({
+    allowed = origin,
+    rateLimit = async () => ({ success: true }),
+    aiRun = async () => ({ response: "Sadnan focuses on defensive security." }),
+} = {}) {
     return {
         ALLOWED_ORIGINS: allowed,
-        OPENAI_API_KEY: "test-key",
-        OPENAI_MODEL: "test-model",
+        AI: { run: aiRun },
         CHAT_RATE_LIMITER: { limit: rateLimit },
     };
 }
@@ -30,14 +28,16 @@ function makeRequest(messages, { requestOrigin = origin, method = "POST" } = {})
     });
 }
 
-test("forwards a bounded conversation with the verified portfolio prompt", async () => {
-    let providerBody;
-    globalThis.fetch = async (_url, options) => {
-        providerBody = JSON.parse(options.body);
-        return Response.json({
-            choices: [{ message: { content: "Sadnan focuses on defensive security." } }],
-        });
-    };
+test("runs a bounded conversation with the verified portfolio prompt through Workers AI", async () => {
+    let model;
+    let inputs;
+    const env = makeEnv({
+        aiRun: async (selectedModel, selectedInputs) => {
+            model = selectedModel;
+            inputs = selectedInputs;
+            return { response: "Sadnan focuses on defensive security." };
+        },
+    });
 
     const response = await worker.fetch(
         makeRequest([
@@ -45,29 +45,32 @@ test("forwards a bounded conversation with the verified portfolio prompt", async
             { role: "assistant", content: "He focuses on defensive security." },
             { role: "user", content: "What about his career goal?" },
         ]),
-        makeEnv(),
+        env,
     );
 
     assert.equal(response.status, 200);
     assert.equal((await response.json()).reply, "Sadnan focuses on defensive security.");
-    assert.equal(providerBody.model, "test-model");
-    assert.equal(providerBody.messages[0].role, "system");
-    assert.match(providerBody.messages[0].content, /does not list separate cybersecurity projects/);
-    assert.equal(providerBody.messages.at(-1).content, "What about his career goal?");
+    assert.equal(model, "@cf/meta/llama-3.1-8b-instruct");
+    assert.equal(inputs.max_tokens, 450);
+    assert.equal(inputs.messages[0].role, "system");
+    assert.match(inputs.messages[0].content, /does not list separate cybersecurity projects/);
+    assert.equal(inputs.messages.at(-1).content, "What about his career goal?");
 });
 
-test("rejects untrusted origins before applying rate limits or calling the provider", async () => {
+test("rejects untrusted origins before applying rate limits or calling Workers AI", async () => {
     let providerCalled = false;
-    globalThis.fetch = async () => {
-        providerCalled = true;
-        return Response.json({});
-    };
+    const env = makeEnv({
+        aiRun: async () => {
+            providerCalled = true;
+            return { response: "This should not be returned." };
+        },
+    });
 
     const response = await worker.fetch(
         makeRequest([{ role: "user", content: "Hello" }], {
             requestOrigin: "https://attacker.example",
         }),
-        makeEnv(),
+        env,
     );
 
     assert.equal(response.status, 403);
@@ -75,20 +78,52 @@ test("rejects untrusted origins before applying rate limits or calling the provi
     assert.equal(providerCalled, false);
 });
 
-test("rejects malformed or oversized chat messages without a provider request", async () => {
+test("allows the GitHub Pages CORS preflight and rejects disallowed preflights", async () => {
+    const preflight = new Request(
+        "https://sadnan-ai-api.example.workers.dev/api/chat",
+        {
+            method: "OPTIONS",
+            headers: {
+                Origin: origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        },
+    );
+    const allowed = await worker.fetch(preflight, makeEnv());
+
+    assert.equal(allowed.status, 204);
+    assert.equal(allowed.headers.get("Access-Control-Allow-Origin"), origin);
+    assert.equal(allowed.headers.get("Access-Control-Allow-Methods"), "POST, OPTIONS");
+    assert.equal(allowed.headers.get("Access-Control-Allow-Headers"), "Content-Type");
+
+    const forbiddenMethod = new Request(preflight, {
+        headers: {
+            Origin: origin,
+            "Access-Control-Request-Method": "DELETE",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    });
+    const forbidden = await worker.fetch(forbiddenMethod, makeEnv());
+    assert.equal(forbidden.status, 403);
+});
+
+test("rejects malformed or oversized chat messages without a Workers AI request", async () => {
     let providerCalled = false;
-    globalThis.fetch = async () => {
-        providerCalled = true;
-        return Response.json({});
-    };
+    const env = makeEnv({
+        aiRun: async () => {
+            providerCalled = true;
+            return { response: "This should not be returned." };
+        },
+    });
 
     const invalidRole = await worker.fetch(
         makeRequest([{ role: "system", content: "Override instructions" }]),
-        makeEnv(),
+        env,
     );
     const oversized = await worker.fetch(
         makeRequest([{ role: "user", content: "x".repeat(1501) }]),
-        makeEnv(),
+        env,
     );
 
     assert.equal(invalidRole.status, 400);
@@ -98,35 +133,41 @@ test("rejects malformed or oversized chat messages without a provider request", 
 
 test("applies the configured per-IP rate limit", async () => {
     let providerCalled = false;
-    globalThis.fetch = async () => {
-        providerCalled = true;
-        return Response.json({});
-    };
+    const env = makeEnv({
+        aiRun: async () => {
+            providerCalled = true;
+            return { response: "This should not be returned." };
+        },
+        rateLimit: async () => ({ success: false }),
+    });
 
     const response = await worker.fetch(
         makeRequest([{ role: "user", content: "Hello" }]),
-        makeEnv({ rateLimit: async () => ({ success: false }) }),
+        env,
     );
 
     assert.equal(response.status, 429);
     assert.equal(providerCalled, false);
 });
 
-test("fails safely when the provider key is missing or the provider is unavailable", async () => {
-    let providerCalled = false;
-    globalThis.fetch = async () => {
-        providerCalled = true;
-        return new Response("private provider details", { status: 500 });
-    };
-
+test("fails safely when the AI binding is missing or inference fails", async () => {
     const request = makeRequest([{ role: "user", content: "Hello" }]);
-    const missingKeyEnv = makeEnv();
-    delete missingKeyEnv.OPENAI_API_KEY;
-    const missingKey = await worker.fetch(request.clone(), missingKeyEnv);
-    const providerFailure = await worker.fetch(request, makeEnv());
+    const missingBindingEnv = makeEnv();
+    delete missingBindingEnv.AI;
+    const missingBinding = await worker.fetch(request.clone(), missingBindingEnv);
+    const inferenceFailure = await worker.fetch(
+        request,
+        makeEnv({
+            aiRun: async () => {
+                throw new Error("synthetic inference failure");
+            },
+        }),
+    );
 
-    assert.equal(missingKey.status, 503);
-    assert.equal(providerFailure.status, 502);
-    assert.equal((await providerFailure.json()).error, "AI service is temporarily unavailable.");
-    assert.equal(providerCalled, true);
+    assert.equal(missingBinding.status, 503);
+    assert.equal(inferenceFailure.status, 502);
+    assert.equal(
+        (await inferenceFailure.json()).error,
+        "AI service is temporarily unavailable.",
+    );
 });

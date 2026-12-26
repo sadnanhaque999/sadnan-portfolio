@@ -5,7 +5,9 @@ workers_dev = true
 
 [vars]
 ALLOWED_ORIGINS = "https://sadnanhaque999.github.io"
-OPENAI_MODEL = "gpt-4o-mini"
+
+[ai]
+binding = "AI"
 
 [[unsafe.bindings]]
 name = "CHAT_RATE_LIMITER"

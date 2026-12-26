@@ -3,6 +3,7 @@ const MAX_MESSAGES = 10;
 const MAX_TOTAL_CHARACTERS = 7000;
 const MAX_USER_CHARACTERS = 1500;
 const MAX_ASSISTANT_CHARACTERS = 6000;
+const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
 
 const PORTFOLIO_CONTEXT = `You are SADNAN AI, a friendly, professional AI assistant and personal guide to Sadnan's cybersecurity portfolio. Clearly identify yourself as an AI assistant, never as Sadnan.
 
@@ -166,7 +167,7 @@ export default {
             return jsonResponse({ error: "Invalid chat messages." }, 400, cors);
         }
 
-        if (!env.OPENAI_API_KEY) {
+        if (!env.AI || typeof env.AI.run !== "function") {
             return jsonResponse({ error: "AI service is not configured." }, 503, cors);
         }
 
@@ -185,47 +186,25 @@ export default {
             return jsonResponse({ error: "Chat service is temporarily unavailable." }, 503, cors);
         }
 
-        let providerResponse;
+        let aiResponse;
         try {
-            providerResponse = await fetch("https://api.openai.com/v1/chat/completions", {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    model: env.OPENAI_MODEL || "gpt-4o-mini",
-                    messages: [
-                        { role: "system", content: PORTFOLIO_CONTEXT },
-                        ...body.messages.map(({ role, content }) => ({
-                            role,
-                            content: content.trim(),
-                        })),
-                    ],
-                    max_completion_tokens: 450,
-                    temperature: 0.4,
-                }),
-                signal: AbortSignal.timeout(25000),
+            aiResponse = await env.AI.run(AI_MODEL, {
+                messages: [
+                    { role: "system", content: PORTFOLIO_CONTEXT },
+                    ...body.messages.map(({ role, content }) => ({
+                        role,
+                        content: content.trim(),
+                    })),
+                ],
+                max_tokens: 450,
+                temperature: 0.4,
             });
         } catch (error) {
-            console.error("SADNAN AI provider request failed.", error);
+            console.error("SADNAN AI Workers AI inference failed.", error);
             return jsonResponse({ error: "AI service is temporarily unavailable." }, 502, cors);
         }
 
-        if (!providerResponse.ok) {
-            console.error("SADNAN AI provider returned status", providerResponse.status);
-            return jsonResponse({ error: "AI service is temporarily unavailable." }, 502, cors);
-        }
-
-        let providerData;
-        try {
-            providerData = await providerResponse.json();
-        } catch (error) {
-            console.error("SADNAN AI provider response was invalid JSON.", error);
-            return jsonResponse({ error: "AI service returned an invalid response." }, 502, cors);
-        }
-
-        const reply = providerData?.choices?.[0]?.message?.content;
+        const reply = aiResponse?.response;
         if (typeof reply !== "string" || !reply.trim()) {
             return jsonResponse({ error: "AI service returned an empty response." }, 502, cors);
         }
