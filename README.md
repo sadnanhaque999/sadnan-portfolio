@@ -88,3 +88,22 @@ This project is licensed under the MIT License.
 ---
 
 ⭐ If you like this project, feel free to star this repository.
+# Sadnan Haque | MD Sadnan Haque — Cybersecurity Portfolio
+
+**Live Website:** https://github.io  
+**Author:** MD. Sadnan Haque (Sadnan Haque)  
+**Location:** Bangladesh  
+**Focus:** Cybersecurity Analysis & SOC Operations  
+
+## Overview
+This repository hosts the official personal portfolio of **Sadnan Haque** (**MD Sadnan Haque**). Built with an interactive Cyber Operations theme, it showcases my defensive security foundation, technical skills, career roadmap, and an embedded assistant (`SADNAN AI`) for visitors and recruiters.
+
+## Key Sections
+* **Hero & Identity Matrix:** Introduces MD. Sadnan Haque as a Security Analyst and aspiring SOC operator in Bangladesh.
+* **Learning Journey:** Tracks progression from initial curiosity to networking, operating-system hardening, and log analysis.
+* **Technical Arsenal:** Covers Networking, Linux, Windows Security, PowerShell, Security Fundamentals, Threat Analysis, and Security Operations.
+* **Career Roadmap:** Outlines growth from Security Analyst to SOC Analyst, Security Engineer, and Cybersecurity Expert.
+
+## Tech Stack & SEO
+* Built with semantic HTML5, CSS3, and JavaScript hosted on GitHub Pages.
+* Configured with Open Graph tags, JSON-LD `Person` Schema, `robots.txt`, and `sitemap.xml`.
