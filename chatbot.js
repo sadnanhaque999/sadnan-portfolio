@@ -216,11 +216,17 @@
                 body: JSON.stringify({
                     messages: getRecentMessages(),
                 }),
-                signal: AbortSignal.timeout(30000),
+                signal: AbortSignal.timeout(25000),
             });
 
             if (!response.ok) {
-                throw new Error(response.status === 429 ? "rate-limited" : "request-failed");
+                throw new Error(
+                    response.status === 429
+                        ? "rate-limited"
+                        : response.status === 504
+                          ? "timeout"
+                          : "request-failed",
+                );
             }
 
             const data = await response.json();
@@ -244,6 +250,8 @@
             } else if (error.message === "rate-limited") {
                 message =
                     "That's a lot of questions in a short time. Please wait a moment and try again.";
+            } else if (error.message === "timeout") {
+                message = "The AI response took too long. Please try again.";
             } else if (error.name === "TimeoutError" || error.name === "AbortError") {
                 message = "That took too long to answer. Please try again.";
             }

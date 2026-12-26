@@ -3,7 +3,8 @@ const MAX_MESSAGES = 10;
 const MAX_TOTAL_CHARACTERS = 7000;
 const MAX_USER_CHARACTERS = 1500;
 const MAX_ASSISTANT_CHARACTERS = 6000;
-const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
+const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
+const AI_INFERENCE_TIMEOUT_MS = 20000;
 
 const PORTFOLIO_CONTEXT = `You are SADNAN AI, a friendly, professional AI assistant and personal guide to Sadnan's cybersecurity portfolio. Clearly identify yourself as an AI assistant, never as Sadnan.
 
@@ -114,6 +115,48 @@ function corsHeaders(origin) {
     };
 }
 
+function getAiErrorDetails(error) {
+    if (typeof error === "string") {
+        try {
+            return getAiErrorDetails(JSON.parse(error));
+        } catch {
+            return { code: null, message: error };
+        }
+    }
+
+    if (!error || typeof error !== "object") {
+        return { code: null, message: "" };
+    }
+
+    const nested = error.error && typeof error.error === "object"
+        ? error.error
+        : error;
+    const code = nested.code ?? nested.errorCode ?? nested.internalCode ?? null;
+    const message =
+        nested.message ??
+        nested.description ??
+        (typeof nested.error === "string" ? nested.error : "");
+
+    return { code: String(code ?? ""), message: String(message || "") };
+}
+
+async function runInference(ai, options) {
+    let timeoutId;
+    const timeout = new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+            const error = new Error("Workers AI inference timed out");
+            error.code = "3007";
+            reject(error);
+        }, AI_INFERENCE_TIMEOUT_MS);
+    });
+
+    try {
+        return await Promise.race([ai.run(AI_MODEL, options), timeout]);
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 export default {
     async fetch(request, env) {
         const origin = getAllowedOrigin(request, env);
@@ -188,7 +231,7 @@ export default {
 
         let aiResponse;
         try {
-            aiResponse = await env.AI.run(AI_MODEL, {
+            aiResponse = await runInference(env.AI, {
                 messages: [
                     { role: "system", content: PORTFOLIO_CONTEXT },
                     ...body.messages.map(({ role, content }) => ({
@@ -196,11 +239,39 @@ export default {
                         content: content.trim(),
                     })),
                 ],
-                max_tokens: 450,
+                max_tokens: 220,
                 temperature: 0.4,
             });
         } catch (error) {
-            console.error("SADNAN AI Workers AI inference failed.", error);
+            const details = getAiErrorDetails(error);
+            const code = details.code;
+            const combined = `${code} ${details.message}`.toLowerCase();
+
+            if (code === "3036" || combined.includes("daily free allocation")) {
+                console.warn("SADNAN AI free-tier allocation reached.", { code });
+                return jsonResponse(
+                    { error: "SADNAN AI has reached its daily free AI limit. Please try again tomorrow." },
+                    429,
+                    cors,
+                );
+            }
+
+            if (code === "3007" || code === "3008" || combined.includes("timed out")) {
+                console.warn("SADNAN AI inference timeout.", { code });
+                return jsonResponse({ error: "AI response timed out. Please try again." }, 504, cors);
+            }
+
+            if (code === "5028" || combined.includes("deprecated")) {
+                console.error("SADNAN AI model is deprecated.", { code });
+                return jsonResponse({ error: "The AI model needs to be updated." }, 502, cors);
+            }
+
+            if (code === "5035" || combined.includes("paid plan")) {
+                console.error("SADNAN AI model requires unsupported billing.", { code });
+                return jsonResponse({ error: "The AI service is unavailable." }, 503, cors);
+            }
+
+            console.error("SADNAN AI inference failed.", { code });
             return jsonResponse({ error: "AI service is temporarily unavailable." }, 502, cors);
         }
 

@@ -50,8 +50,8 @@ test("runs a bounded conversation with the verified portfolio prompt through Wor
 
     assert.equal(response.status, 200);
     assert.equal((await response.json()).reply, "Sadnan focuses on defensive security.");
-    assert.equal(model, "@cf/zai-org/glm-4.7-flash");
-    assert.equal(inputs.max_tokens, 450);
+    assert.equal(model, "@cf/meta/llama-3.1-8b-instruct-fast");
+    assert.equal(inputs.max_tokens, 220);
     assert.equal(inputs.messages[0].role, "system");
     assert.match(inputs.messages[0].content, /does not list separate cybersecurity projects/);
     assert.equal(inputs.messages.at(-1).content, "What about his career goal?");
@@ -170,4 +170,38 @@ test("fails safely when the AI binding is missing or inference fails", async () 
         (await inferenceFailure.json()).error,
         "AI service is temporarily unavailable.",
     );
+});
+
+test("maps Workers AI free-tier, timeout, deprecation, and paid-plan errors safely", async () => {
+    async function requestWithAiError(error) {
+        return worker.fetch(
+            makeRequest([{ role: "user", content: "Hello" }]),
+            makeEnv({
+                aiRun: async () => {
+                    throw error;
+                },
+            }),
+        );
+    }
+
+    const freeLimit = await requestWithAiError({
+        error: { code: 3036, message: "daily free allocation used" },
+    });
+    assert.equal(freeLimit.status, 429);
+    assert.match((await freeLimit.json()).error, /daily free AI limit/i);
+
+    const timeout = await requestWithAiError({
+        error: { code: 3007, message: "Request timeout" },
+    });
+    assert.equal(timeout.status, 504);
+
+    const deprecated = await requestWithAiError({
+        error: { code: 5028, message: "Model deprecated" },
+    });
+    assert.equal(deprecated.status, 502);
+
+    const paidPlan = await requestWithAiError({
+        error: { code: 5035, message: "Model requires Workers Paid plan" },
+    });
+    assert.equal(paidPlan.status, 503);
 });

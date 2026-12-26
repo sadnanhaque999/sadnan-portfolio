@@ -42,7 +42,7 @@ Email: sadnanhaque999@gmail.com
 
 ## 🤖 SADNAN AI Chatbot
 
-The portfolio includes a lightweight, browser-based chat interface and the existing Cloudflare Worker API. The browser sends the current conversation to `/api/chat`; the Worker adds verified portfolio facts and calls Cloudflare Workers AI using the conversational text-generation model [`@cf/zai-org/glm-4.7-flash`](https://developers.cloudflare.com/workers-ai/models/glm-4.7-flash/). Chat history stays in the current browser session and is not stored by this project on a server.
+The portfolio includes a lightweight, browser-based chat interface and the existing Cloudflare Worker API. The browser sends the current conversation to `/api/chat`; the Worker adds verified portfolio facts and calls the Cloudflare Workers AI text-generation model `@cf/meta/llama-3.1-8b-instruct-fast`. Its `-fast` variant remained active in Cloudflare's official deprecation catalog. Chat history stays in the current browser session and is not stored by this project on a server.
 
 The portfolio does not list separate cybersecurity projects, education details, certifications, work experience, or named security tools. SADNAN AI is instructed to say when information is not listed rather than inventing it.
 
