@@ -3,7 +3,7 @@ const MAX_MESSAGES = 10;
 const MAX_TOTAL_CHARACTERS = 7000;
 const MAX_USER_CHARACTERS = 1500;
 const MAX_ASSISTANT_CHARACTERS = 6000;
-const AI_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
 const PORTFOLIO_CONTEXT = `You are SADNAN AI, a friendly, professional AI assistant and personal guide to Sadnan's cybersecurity portfolio. Clearly identify yourself as an AI assistant, never as Sadnan.
 

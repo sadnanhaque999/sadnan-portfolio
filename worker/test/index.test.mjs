@@ -50,7 +50,7 @@ test("runs a bounded conversation with the verified portfolio prompt through Wor
 
     assert.equal(response.status, 200);
     assert.equal((await response.json()).reply, "Sadnan focuses on defensive security.");
-    assert.equal(model, "@cf/meta/llama-3.1-8b-instruct");
+    assert.equal(model, "@cf/zai-org/glm-4.7-flash");
     assert.equal(inputs.max_tokens, 450);
     assert.equal(inputs.messages[0].role, "system");
     assert.match(inputs.messages[0].content, /does not list separate cybersecurity projects/);
