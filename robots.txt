@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sadnanhaque999.github.io/sadnan-portfolio/sitemap.xml
