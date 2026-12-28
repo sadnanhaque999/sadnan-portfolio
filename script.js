@@ -727,10 +727,20 @@
         }
     }
 
-    function animateScene() {
-        animationFrame = window.requestAnimationFrame(animateScene);
+   let lastFrameTime = 0;
+const targetFPS = window.innerWidth <= 768 ? 30 : 60;
+const frameInterval = 1000 / targetFPS;
 
-        const elapsed = clock.getElapsedTime();
+function animateScene(timestamp = 0) {
+    animationFrame = window.requestAnimationFrame(animateScene);
+
+    if (timestamp - lastFrameTime < frameInterval) {
+        return;
+    }
+
+    lastFrameTime = timestamp;
+
+    const elapsed = clock.getElapsedTime();
 
         pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.035;
         pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.035;
