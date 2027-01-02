@@ -319,4 +319,41 @@
             closeChat();
         }
     });
+        // Connect all 8 Technical Arsenal cards to SADNAN AI
+
+    const arsenalQuestions = {
+        "Networking": "What is computer networking?",
+        "Linux": "What is Linux?",
+        "Windows Security": "What is Windows Security?",
+        "PowerShell": "What is PowerShell?",
+        "Security Fundamentals": "What are cybersecurity fundamentals?",
+        "Threat Analysis": "What is threat analysis?",
+        "Security Operations": "What is a Security Operations Center?",
+        "Continuous Learning": "Why is continuous learning important in cybersecurity?"
+    };
+
+    document.querySelectorAll("#skills .skill-card").forEach((card) => {
+        const title = card.querySelector("h3")?.textContent.trim();
+        const question = arsenalQuestions[title];
+
+        if (!question) return;
+
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Ask SADNAN AI about ${title}`);
+
+        function activateCard() {
+            openChat();
+            sendMessage(question);
+        }
+
+        card.addEventListener("click", activateCard);
+
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                activateCard();
+            }
+        });
+    });
 })();
