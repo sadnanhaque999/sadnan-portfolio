@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Lab | MD Sadnan Haque</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #030304;
+            --panel: #101014;
+            --red: #ff2f38;
+            --text: #f5f5f7;
+            --muted: #a9a6ad;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 30px 6%;
+            border-bottom: 1px solid #292126;
+        }
+
+        h1 {
+            font-size: clamp(28px, 5vw, 52px);
+            text-transform: uppercase;
+        }
+
+        h1 span {
+            color: var(--red);
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .back-link {
+            color: var(--red);
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 6%;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 260px), 1fr)
+            );
+            gap: 20px;
+        }
+
+        .lab-card {
+            background: var(--panel);
+            border: 1px solid #30242a;
+            padding: 25px;
+            min-height: 200px;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .lab-card:hover {
+            border-color: var(--red);
+            transform: translateY(-4px);
+        }
+
+        .lab-card h2 {
+            font-size: 20px;
+        }
+
+        .lab-card button {
+            margin-top: 15px;
+            background: transparent;
+            color: var(--red);
+            border: 1px solid var(--red);
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+
+        .lab-card button:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        .lab-card button:focus-visible,
+        .back-link:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        .lab-panel {
+            margin-top: 35px;
+            padding: 25px;
+            border: 1px solid #30242a;
+            background: var(--panel);
+        }
+
+        .lab-panel[hidden] {
+            display: none;
+        }
+
+        .lab-panel h2 {
+            color: var(--red);
+        }
+
+        .lab-panel li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .simulation-label {
+            color: #ffb86b;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="back-link" href="index.html">
+        ← Return to Portfolio
+    </a>
+
+    <h1>Cybersecurity <span>Lab</span></h1>
+
+    <p>
+        MD Sadnan Haque // Defensive Security Research
+    </p>
+
+    <p class="simulation-label">
+        Educational Environment // Simulated Data
+    </p>
+</header>
+
+<main>
+    <div class="lab-grid">
+
+        <article class="lab-card">
+            <h2>01 // SOC Operations</h2>
+            <p>Explore simulated security alerts and investigations.</p>
+            <button type="button" data-panel="soc">Open Dashboard</button>
+        </article>
+
+        <article class="lab-card">
+            <h2>02 // Threat Intelligence</h2>
+            <p>Study cyber threats and defensive recommendations.</p>
+            <button type="button" data-panel="threats">Explore Threats</button>
+        </article>
+
+        <article class="lab-card">
+            <h2>03 // Investigation Reports</h2>
+            <p>Review educational security investigation reports.</p>
+            <button type="button" data-panel="reports">View Reports</button>
+        </article>
+
+        <article class="lab-card">
+            <h2>04 // Network Visualization</h2>
+            <p>Explore network infrastructure and connections.</p>
+            <button type="button" data-panel="network">Explore Network</button>
+        </article>
+
+        <article class="lab-card">
+            <h2>05 // MITRE ATT&CK Explorer</h2>
+            <p>Learn about attacker tactics and defensive detection.</p>
+            <button type="button" data-panel="mitre">Start Learning</button>
+        </article>
+
+    </div>
+
+    <section class="lab-panel" id="labDetails" hidden aria-live="polite">
+        <h2 id="panelTitle"></h2>
+        <p id="panelDescription"></p>
+        <ul id="panelItems"></ul>
+    </section>
+</main>
+
+<script>
+    const labData = {
+        soc: {
+            title: "SOC Operations Dashboard",
+            description: "SIMULATED DATA: Educational alert investigation examples.",
+            items: [
+                "ALERT-001 | High | Repeated failed logins | Investigating",
+                "ALERT-002 | Medium | Unusual outbound traffic | Open",
+                "ALERT-003 | Low | Scheduled security scan | Closed"
+            ]
+        },
+        threats: {
+            title: "Threat Intelligence",
+            description: "Educational threat categories and defensive concepts.",
+            items: [
+                "Phishing: Review suspicious messages and verify senders.",
+                "Malware: Monitor endpoint alerts and investigate suspicious activity.",
+                "Credential attacks: Monitor authentication failures and unusual sign-ins."
+            ]
+        },
+        reports: {
+            title: "Investigation Reports",
+            description: "Sample investigation summaries, not real incidents.",
+            items: [
+                "Case 001 | Repeated login failures | Evidence: authentication logs | Conclusion: requires investigation.",
+                "Case 002 | Unusual network activity | Evidence: sample traffic metadata | Conclusion: investigate the destination.",
+                "Case 003 | Suspicious email | Evidence: simulated email indicators | Conclusion: potential phishing attempt."
+            ]
+        },
+        network: {
+            title: "Network Visualization",
+            description: "Educational example of a simple network topology.",
+            items: [
+                "Internet → Firewall → Router",
+                "Router → Workstation",
+                "Router → Application Server",
+                "Router → Monitoring System"
+            ]
+        },
+        mitre: {
+            title: "MITRE ATT&CK Learning Explorer",
+            description: "Introductory defensive-security learning topics.",
+            items: [
+                "Initial Access: Investigate suspicious entry attempts.",
+                "Persistence: Monitor unexpected changes to system startup behavior.",
+                "Credential Access: Review suspicious authentication-related activity.",
+                "Exfiltration: Investigate unusual outbound data transfers."
+            ]
+        }
+    };
+
+    const panel = document.getElementById("labDetails");
+    const title = document.getElementById("panelTitle");
+    const description = document.getElementById("panelDescription");
+    const items = document.getElementById("panelItems");
+
+    document.querySelectorAll("[data-panel]").forEach(button => {
+        button.addEventListener("click", () => {
+            const data = labData[button.dataset.panel];
+            if (!data) return;
+
+            title.textContent = data.title;
+            description.textContent = data.description;
+            items.replaceChildren();
+
+            data.items.forEach(text => {
+                const item = document.createElement("li");
+                item.textContent = text;
+                items.appendChild(item);
+            });
+
+            panel.hidden = false;
+            panel.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
