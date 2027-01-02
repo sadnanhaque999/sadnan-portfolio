@@ -3,274 +3,538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050507">
+    <meta name="description" content="Cybersecurity Lab by MD Sadnan Haque. Explore educational SOC operations, threat intelligence, investigation reports, network visualization, and MITRE ATT&CK concepts.">
 
     <title>Cybersecurity Lab | MD Sadnan Haque</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="icon" href="sh-security-logo.png">
+    <link rel="stylesheet" href="style.css">
+
     <style>
-        :root {
-            color-scheme: dark;
-            --bg: #030304;
-            --panel: #101014;
-            --red: #ff2f38;
-            --text: #f5f5f7;
-            --muted: #a9a6ad;
+        /* Cyber Lab-specific styling only */
+
+        .lab-header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 82px;
+            padding: 15px clamp(20px, 6vw, 100px);
+            border-bottom: 1px solid var(--line);
+            background: rgba(5, 5, 7, 0.82);
+            backdrop-filter: blur(20px);
         }
 
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            font-family: Arial, sans-serif;
-        }
-
-        header {
-            padding: 30px 6%;
-            border-bottom: 1px solid #292126;
-        }
-
-        h1 {
-            font-size: clamp(28px, 5vw, 52px);
+        .lab-brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font: 600 13px/1.4 var(--display);
+            letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
-        h1 span {
+        .lab-brand img {
+            width: 40px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .lab-brand span {
             color: var(--red);
         }
 
-        p {
+        .lab-main {
+            position: relative;
+            z-index: 5;
+        }
+
+        .lab-intro {
+            min-height: 62vh;
+            display: flex;
+            align-items: center;
+            padding: 100px clamp(22px, 7vw, 108px) 60px;
+        }
+
+        .lab-container {
+            width: min(1180px, 100%);
+            margin: 0 auto;
+        }
+
+        .lab-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1px solid rgba(255, 48, 59, 0.3);
+            background: rgba(255, 48, 59, 0.06);
+            color: #e3c4c6;
+            font: 600 10px/1.5 var(--display);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .lab-title {
+            margin-top: 28px;
+            font: 700 clamp(48px, 8vw, 105px)/0.98 var(--display);
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+        }
+
+        .lab-title span {
+            color: var(--red);
+            text-shadow: 0 0 35px rgba(255, 48, 59, 0.22);
+        }
+
+        .lab-description {
+            max-width: 670px;
+            margin-top: 25px;
             color: var(--muted);
-            line-height: 1.7;
+            font-size: clamp(14px, 1.5vw, 17px);
+            line-height: 1.9;
         }
 
-        .back-link {
-            color: var(--red);
-            text-decoration: none;
+        .lab-disclaimer {
+            margin-top: 25px;
+            color: #ffb86b;
+            font: 600 10px/1.6 var(--display);
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
         }
 
-        main {
-            max-width: 1250px;
-            margin: auto;
-            padding: 40px 6%;
+        .lab-features {
+            padding: 45px clamp(22px, 7vw, 108px) 120px;
         }
 
         .lab-grid {
             display: grid;
-            grid-template-columns: repeat(
-                auto-fit,
-                minmax(min(100%, 260px), 1fr)
-            );
-            gap: 20px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .lab-card {
-            background: var(--panel);
-            border: 1px solid #30242a;
-            padding: 25px;
-            min-height: 200px;
-            transition: border-color .3s, transform .3s;
+            position: relative;
+            min-height: 275px;
+            padding: 32px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: linear-gradient(
+                145deg,
+                rgba(20, 20, 25, 0.9),
+                rgba(8, 8, 11, 0.95)
+            );
+            backdrop-filter: blur(14px);
+            transition:
+                transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+        }
+
+        .lab-card::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0;
+            content: "";
+            background: var(--red);
+            transition: height 0.35s ease;
         }
 
         .lab-card:hover {
-            border-color: var(--red);
-            transform: translateY(-4px);
+            transform: translateY(-7px);
+            border-color: rgba(255, 48, 59, 0.4);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.3);
+        }
+
+        .lab-card:hover::after {
+            height: 100%;
+        }
+
+        .lab-number {
+            color: var(--red);
+            font: 600 10px/1 var(--display);
+            letter-spacing: 0.2em;
         }
 
         .lab-card h2 {
-            font-size: 20px;
+            margin-top: 35px;
+            font: 600 23px/1.2 var(--display);
+            text-transform: uppercase;
+        }
+
+        .lab-card p {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
         }
 
         .lab-card button {
-            margin-top: 15px;
-            background: transparent;
-            color: var(--red);
-            border: 1px solid var(--red);
+            position: relative;
+            z-index: 2;
+            margin-top: 25px;
             padding: 12px 18px;
+            border: 1px solid var(--red);
+            background: rgba(255, 48, 59, 0.08);
+            color: var(--red);
             cursor: pointer;
+            font: 600 10px/1.4 var(--display);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
         }
 
         .lab-card button:hover {
             background: var(--red);
             color: white;
+            transform: translateY(-2px);
         }
 
-        .lab-card button:focus-visible,
-        .back-link:focus-visible {
-            outline: 2px solid white;
-            outline-offset: 3px;
+        .lab-details {
+            margin-top: 45px;
+            padding: 35px;
+            border: 1px solid var(--line);
+            background: rgba(10, 10, 14, 0.92);
+            backdrop-filter: blur(17px);
         }
 
-        .lab-panel {
-            margin-top: 35px;
-            padding: 25px;
-            border: 1px solid #30242a;
-            background: var(--panel);
-        }
-
-        .lab-panel[hidden] {
+        .lab-details[hidden] {
             display: none;
         }
 
-        .lab-panel h2 {
+        .lab-details h2 {
+            color: var(--red);
+            font: 700 clamp(23px, 4vw, 36px)/1.2 var(--display);
+            text-transform: uppercase;
+        }
+
+        .lab-details p {
+            margin-top: 15px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .lab-details ul {
+            margin-top: 20px;
+            padding-left: 22px;
+        }
+
+        .lab-details li {
+            margin: 12px 0;
+            color: #d2d0d5;
+            line-height: 1.8;
+        }
+
+        .lab-footer {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px clamp(22px, 7vw, 108px);
+            border-top: 1px solid var(--line);
+            background: #050507;
+            color: var(--muted);
+            font: 500 9px/1.6 var(--display);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .lab-footer strong {
             color: var(--red);
         }
 
-        .lab-panel li {
-            margin: 12px 0;
-            line-height: 1.6;
+        @media (max-width: 950px) {
+            .lab-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
-        .simulation-label {
-            color: #ffb86b;
-            font-size: 12px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+        @media (max-width: 590px) {
+            .lab-header {
+                padding: 15px 18px;
+            }
+
+            .lab-brand {
+                font-size: 10px;
+            }
+
+            .lab-brand img {
+                width: 32px;
+            }
+
+            .lab-header .cyber-button {
+                width: auto;
+                min-height: 42px;
+                padding: 0 12px;
+                font-size: 8px;
+            }
+
+            .lab-intro {
+                min-height: 55vh;
+                padding: 80px 20px 45px;
+            }
+
+            .lab-title {
+                font-size: clamp(42px, 12vw, 65px);
+            }
+
+            .lab-features {
+                padding: 30px 20px 80px;
+            }
+
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lab-card {
+                min-height: 240px;
+                padding: 25px;
+            }
+
+            .lab-details {
+                padding: 24px 20px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <a class="back-link" href="index.html">
-        ← Return to Portfolio
-    </a>
+    <!-- Original portfolio-style animated background -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="cursor-glow"></div>
+    <div class="vignette"></div>
+    <div class="noise"></div>
+    <div class="scanlines"></div>
 
-    <h1>Cybersecurity <span>Lab</span></h1>
+    <!-- Cyber Lab header -->
+    <header class="lab-header">
+        <a class="lab-brand" href="index.html" aria-label="Return to portfolio">
+            <img src="sh-security-logo.png" alt="">
+            <div>
+                MD SADNAN HAQUE<br>
+                <span>Cybersecurity Lab</span>
+            </div>
+        </a>
 
-    <p>
-        MD Sadnan Haque // Defensive Security Research
-    </p>
+        <a class="cyber-button secondary" href="index.html">
+            Return to Portfolio
+        </a>
+    </header>
 
-    <p class="simulation-label">
-        Educational Environment // Simulated Data
-    </p>
-</header>
+    <main class="lab-main">
 
-<main>
-    <div class="lab-grid">
+        <!-- Introduction -->
+        <section class="lab-intro">
+            <div class="lab-container">
 
-        <article class="lab-card">
-            <h2>01 // SOC Operations</h2>
-            <p>Explore simulated security alerts and investigations.</p>
-            <button type="button" data-panel="soc">Open Dashboard</button>
-        </article>
+                <div class="lab-status reveal">
+                    <span class="status-pulse"></span>
+                    Defensive Operations Environment
+                </div>
 
-        <article class="lab-card">
-            <h2>02 // Threat Intelligence</h2>
-            <p>Study cyber threats and defensive recommendations.</p>
-            <button type="button" data-panel="threats">Explore Threats</button>
-        </article>
+                <h1 class="lab-title reveal">
+                    Cybersecurity <span>Lab</span>
+                </h1>
 
-        <article class="lab-card">
-            <h2>03 // Investigation Reports</h2>
-            <p>Review educational security investigation reports.</p>
-            <button type="button" data-panel="reports">View Reports</button>
-        </article>
+                <p class="lab-description reveal">
+                    Explore cybersecurity concepts through educational
+                    simulations, defensive-security investigations,
+                    threat intelligence, network analysis, and
+                    interactive learning experiences.
+                </p>
 
-        <article class="lab-card">
-            <h2>04 // Network Visualization</h2>
-            <p>Explore network infrastructure and connections.</p>
-            <button type="button" data-panel="network">Explore Network</button>
-        </article>
+                <p class="lab-disclaimer reveal">
+                    Educational Environment // Simulated Data
+                </p>
 
-        <article class="lab-card">
-            <h2>05 // MITRE ATT&CK Explorer</h2>
-            <p>Learn about attacker tactics and defensive detection.</p>
-            <button type="button" data-panel="mitre">Start Learning</button>
-        </article>
+            </div>
+        </section>
 
-    </div>
+        <!-- Five Cybersecurity Lab features -->
+        <section class="lab-features" id="labFeatures">
+            <div class="lab-container">
 
-    <section class="lab-panel" id="labDetails" hidden aria-live="polite">
-        <h2 id="panelTitle"></h2>
-        <p id="panelDescription"></p>
-        <ul id="panelItems"></ul>
-    </section>
-</main>
+                <div class="eyebrow reveal">
+                    Security Research // Interactive Modules
+                </div>
 
-<script>
-    const labData = {
-        soc: {
-            title: "SOC Operations Dashboard",
-            description: "SIMULATED DATA: Educational alert investigation examples.",
-            items: [
-                "ALERT-001 | High | Repeated failed logins | Investigating",
-                "ALERT-002 | Medium | Unusual outbound traffic | Open",
-                "ALERT-003 | Low | Scheduled security scan | Closed"
-            ]
-        },
-        threats: {
-            title: "Threat Intelligence",
-            description: "Educational threat categories and defensive concepts.",
-            items: [
-                "Phishing: Review suspicious messages and verify senders.",
-                "Malware: Monitor endpoint alerts and investigate suspicious activity.",
-                "Credential attacks: Monitor authentication failures and unusual sign-ins."
-            ]
-        },
-        reports: {
-            title: "Investigation Reports",
-            description: "Sample investigation summaries, not real incidents.",
-            items: [
-                "Case 001 | Repeated login failures | Evidence: authentication logs | Conclusion: requires investigation.",
-                "Case 002 | Unusual network activity | Evidence: sample traffic metadata | Conclusion: investigate the destination.",
-                "Case 003 | Suspicious email | Evidence: simulated email indicators | Conclusion: potential phishing attempt."
-            ]
-        },
-        network: {
-            title: "Network Visualization",
-            description: "Educational example of a simple network topology.",
-            items: [
-                "Internet → Firewall → Router",
-                "Router → Workstation",
-                "Router → Application Server",
-                "Router → Monitoring System"
-            ]
-        },
-        mitre: {
-            title: "MITRE ATT&CK Learning Explorer",
-            description: "Introductory defensive-security learning topics.",
-            items: [
-                "Initial Access: Investigate suspicious entry attempts.",
-                "Persistence: Monitor unexpected changes to system startup behavior.",
-                "Credential Access: Review suspicious authentication-related activity.",
-                "Exfiltration: Investigate unusual outbound data transfers."
-            ]
-        }
-    };
+                <h2 class="chapter-title reveal">
+                    Defensive <span class="accent">Operations</span>
+                </h2>
 
-    const panel = document.getElementById("labDetails");
-    const title = document.getElementById("panelTitle");
-    const description = document.getElementById("panelDescription");
-    const items = document.getElementById("panelItems");
+                <p class="chapter-lead reveal">
+                    Explore five educational cybersecurity modules
+                    designed to demonstrate defensive-security concepts.
+                </p>
 
-    document.querySelectorAll("[data-panel]").forEach(button => {
-        button.addEventListener("click", () => {
-            const data = labData[button.dataset.panel];
-            if (!data) return;
+                <div class="lab-grid" style="margin-top: 50px;">
 
-            title.textContent = data.title;
-            description.textContent = data.description;
-            items.replaceChildren();
+                    <article class="lab-card reveal">
+                        <div class="lab-number">01 // SOC</div>
+                        <h2>SOC Operations</h2>
+                        <p>Explore simulated security alerts and investigations.</p>
+                        <button type="button" data-panel="soc">
+                            Open Dashboard
+                        </button>
+                    </article>
 
-            data.items.forEach(text => {
-                const item = document.createElement("li");
-                item.textContent = text;
-                items.appendChild(item);
-            });
+                    <article class="lab-card reveal">
+                        <div class="lab-number">02 // INTELLIGENCE</div>
+                        <h2>Threat Intelligence</h2>
+                        <p>Study cyber threats and defensive recommendations.</p>
+                        <button type="button" data-panel="threats">
+                            Explore Threats
+                        </button>
+                    </article>
 
-            panel.hidden = false;
-            panel.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
+                    <article class="lab-card reveal">
+                        <div class="lab-number">03 // INVESTIGATION</div>
+                        <h2>Investigation Reports</h2>
+                        <p>Review educational security investigation reports.</p>
+                        <button type="button" data-panel="reports">
+                            View Reports
+                        </button>
+                    </article>
+
+                    <article class="lab-card reveal">
+                        <div class="lab-number">04 // NETWORK</div>
+                        <h2>Network Visualization</h2>
+                        <p>Explore network infrastructure and connections.</p>
+                        <button type="button" data-panel="network">
+                            Explore Network
+                        </button>
+                    </article>
+
+                    <article class="lab-card reveal">
+                        <div class="lab-number">05 // MITRE ATT&CK</div>
+                        <h2>MITRE ATT&CK Explorer</h2>
+                        <p>Learn about attacker tactics and defensive detection.</p>
+                        <button type="button" data-panel="mitre">
+                            Start Learning
+                        </button>
+                    </article>
+
+                </div>
+
+                <!-- Interactive details panel -->
+                <section class="lab-details" id="labDetails" hidden aria-live="polite">
+                    <h2 id="panelTitle"></h2>
+                    <p id="panelDescription"></p>
+                    <ul id="panelItems"></ul>
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="lab-footer">
+        <span>MD. Sadnan Haque // Cybersecurity Lab</span>
+        <span><strong>Educational Simulation</strong> // Defensive Security</span>
+    </footer>
+
+    <!-- Existing Three.js version used by your portfolio -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+    <!-- Separate Lab animation script -->
+    <script src="./cyber-lab.js"></script>
+
+    <!-- Lab interaction logic -->
+    <script>
+        const labData = {
+            soc: {
+                title: "SOC Operations Dashboard",
+                description: "SIMULATED DATA: Educational alert investigation examples.",
+                items: [
+                    "ALERT-001 | High | Repeated failed logins | Investigating",
+                    "ALERT-002 | Medium | Unusual outbound traffic | Open",
+                    "ALERT-003 | Low | Scheduled security scan | Closed"
+                ]
+            },
+            threats: {
+                title: "Threat Intelligence",
+                description: "Educational threat categories and defensive concepts.",
+                items: [
+                    "Phishing: Review suspicious messages and verify senders.",
+                    "Malware: Monitor endpoint alerts and investigate suspicious activity.",
+                    "Credential attacks: Monitor authentication failures and unusual sign-ins."
+                ]
+            },
+            reports: {
+                title: "Investigation Reports",
+                description: "Sample investigation summaries, not real incidents.",
+                items: [
+                    "Case 001 | Repeated login failures | Evidence: authentication logs | Conclusion: requires investigation.",
+                    "Case 002 | Unusual network activity | Evidence: sample traffic metadata | Conclusion: investigate the destination.",
+                    "Case 003 | Suspicious email | Evidence: simulated email indicators | Conclusion: potential phishing attempt."
+                ]
+            },
+            network: {
+                title: "Network Visualization",
+                description: "Educational example of a simple network topology.",
+                items: [
+                    "Internet → Firewall → Router",
+                    "Router → Workstation",
+                    "Router → Application Server",
+                    "Router → Monitoring System"
+                ]
+            },
+            mitre: {
+                title: "MITRE ATT&CK Learning Explorer",
+                description: "Introductory defensive-security learning topics.",
+                items: [
+                    "Initial Access: Investigate suspicious entry attempts.",
+                    "Persistence: Monitor unexpected changes to system startup behavior.",
+                    "Credential Access: Review suspicious authentication-related activity.",
+                    "Exfiltration: Investigate unusual outbound data transfers."
+                ]
+            }
+        };
+
+        const panel = document.getElementById("labDetails");
+        const title = document.getElementById("panelTitle");
+        const description = document.getElementById("panelDescription");
+        const items = document.getElementById("panelItems");
+
+        document.querySelectorAll("[data-panel]").forEach(button => {
+            button.addEventListener("click", () => {
+                const data = labData[button.dataset.panel];
+                if (!data) return;
+
+                title.textContent = data.title;
+                description.textContent = data.description;
+                items.replaceChildren();
+
+                data.items.forEach(text => {
+                    const item = document.createElement("li");
+                    item.textContent = text;
+                    items.appendChild(item);
+                });
+
+                panel.hidden = false;
+                panel.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ? "auto"
+                        : "smooth",
+                    block: "start"
+                });
             });
         });
-    });
-</script>
+    </script>
 
 </body>
 </html>
