@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050507">
+<meta name="description" content="Educational SOC Operations Dashboard by MD Sadnan Haque. Interactive simulated cybersecurity alerts and investigations.">
+
+<title>SOC Operations Dashboard | MD Sadnan Haque</title>
+
+<link rel="icon" href="sh-security-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --soc-bg: #050507;
+    --soc-panel: rgba(11,11,15,.94);
+    --soc-red: #ff303b;
+    --soc-line: rgba(255,48,59,.27);
+    --soc-muted: #a1a1aa;
+}
+
+body {
+    background: var(--soc-bg);
+    color: #f5f5f7;
+    font-family: "Inter", sans-serif;
+}
+
+.soc-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px 5%;
+    border-bottom: 1px solid var(--soc-line);
+    background: rgba(5,5,7,.86);
+    backdrop-filter: blur(18px);
+}
+
+.soc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 600 13px "Chakra Petch", sans-serif;
+}
+
+.soc-brand img {
+    width: 42px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.soc-brand small {
+    display: block;
+    color: var(--soc-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.soc-back {
+    padding: 12px 18px;
+    border: 1px solid var(--soc-red);
+    color: var(--soc-red);
+    font: 600 11px "Chakra Petch", sans-serif;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.soc-back:hover {
+    background: var(--soc-red);
+    color: white;
+}
+
+.soc-main {
+    position: relative;
+    z-index: 5;
+    width: min(1500px, 94%);
+    margin: auto;
+    padding: 65px 0 100px;
+}
+
+.soc-eyebrow {
+    color: var(--soc-red);
+    font: 600 12px "Chakra Petch", sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.soc-title {
+    margin: 15px 0;
+    font: 700 clamp(35px,5vw,70px)/1.1 "Chakra Petch",sans-serif;
+    text-transform: uppercase;
+}
+
+.soc-title span {
+    color: var(--soc-red);
+    text-shadow: 0 0 30px rgba(255,48,59,.3);
+}
+
+.soc-subtitle {
+    max-width: 800px;
+    color: var(--soc-muted);
+    line-height: 1.8;
+}
+
+.soc-badge {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 11px 16px;
+    border: 1px solid var(--soc-red);
+    color: var(--soc-red);
+    background: rgba(255,48,59,.06);
+    font: 600 10px "Chakra Petch",sans-serif;
+    letter-spacing: 2px;
+}
+
+.soc-stats {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.soc-stat {
+    min-width: 0;
+    padding: 23px 17px;
+    border: 1px solid var(--soc-line);
+    background: var(--soc-panel);
+    transition: .3s;
+}
+
+.soc-stat:hover {
+    border-color: var(--soc-red);
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(255,48,59,.12);
+}
+
+.soc-stat strong {
+    display: block;
+    font: 700 35px "Chakra Petch",sans-serif;
+}
+
+.soc-stat span {
+    color: var(--soc-muted);
+    font: 500 10px "Chakra Petch",sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.soc-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.soc-panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--soc-line);
+    background: var(--soc-panel);
+    backdrop-filter: blur(15px);
+}
+
+.soc-panel-heading {
+    padding: 19px 23px;
+    border-bottom: 1px solid var(--soc-line);
+    font: 600 17px "Chakra Petch",sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.soc-panel-heading span {
+    color: var(--soc-red);
+}
+
+.soc-panel-body {
+    padding: 22px;
+}
+
+.soc-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.soc-filter,
+.soc-tab {
+    padding: 9px 12px;
+    border: 1px solid rgba(255,255,255,.13);
+    color: #c7c7ce;
+    background: transparent;
+    cursor: pointer;
+    font: 500 10px "Chakra Petch",sans-serif;
+    transition: .25s;
+}
+
+.soc-filter:hover,
+.soc-tab:hover,
+.soc-filter.active,
+.soc-tab.active {
+    border-color: var(--soc-red);
+    color: white;
+    background: rgba(255,48,59,.16);
+}
+
+.soc-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.soc-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 610px;
+    text-align: left;
+}
+
+.soc-table th {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--soc-red);
+    color: var(--soc-muted);
+    font: 500 10px "Chakra Petch",sans-serif;
+    text-transform: uppercase;
+}
+
+.soc-table td {
+    padding: 15px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: 11px;
+}
+
+.soc-table tbody tr {
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.soc-table tbody tr:hover,
+.soc-table tbody tr.selected {
+    background: rgba(255,48,59,.12);
+}
+
+.soc-table tbody tr:focus-visible {
+    outline: 2px solid var(--soc-red);
+    outline-offset: -2px;
+}
+
+.soc-severity,
+.soc-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font: 600 10px "Chakra Petch",sans-serif;
+}
+
+.critical {
+    color: #ff626b;
+    background: rgba(255,30,45,.2);
+}
+
+.high {
+    color: #ff8b8b;
+    background: rgba(255,48,59,.14);
+}
+
+.medium {
+    color: #ffc04a;
+    background: rgba(255,174,0,.15);
+}
+
+.low {
+    color: #63e58a;
+    background: rgba(30,180,80,.14);
+}
+
+.open {
+    color: #75caff;
+    background: rgba(40,140,255,.13);
+}
+
+.investigating {
+    color: #ff7474;
+    background: rgba(255,48,59,.14);
+}
+
+.closed {
+    color: #70e891;
+    background: rgba(40,200,90,.14);
+}
+
+.soc-investigation-title {
+    color: white;
+    font: 600 22px "Chakra Petch",sans-serif;
+}
+
+.soc-investigation-id {
+    margin-bottom: 12px;
+    color: var(--soc-red);
+    font: 600 12px "Chakra Petch",sans-serif;
+}
+
+.soc-field {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    font-size: 12px;
+}
+
+.soc-field span:first-child {
+    color: var(--soc-muted);
+}
+
+.soc-field strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.soc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 25px;
+}
+
+.soc-tab-content {
+    min-height: 120px;
+    margin-top: 18px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(0,0,0,.22);
+    color: #c9c9d0;
+    font-size: 12px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.soc-charts {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.soc-chart {
+    min-height: 280px;
+}
+
+.soc-donut {
+    width: 165px;
+    height: 165px;
+    display: grid;
+    place-items: center;
+    margin: 15px auto;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff303b 0% 14.29%,
+        #b91522 14.29% 39.29%,
+        #ffb020 39.29% 78.57%,
+        #32c95a 78.57% 100%
+    );
+}
+
+.soc-donut-inner {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #0b0b0f;
+    text-align: center;
+}
+
+.soc-donut-inner strong {
+    font: 700 35px "Chakra Petch",sans-serif;
+}
+
+.soc-donut-inner span {
+    color: var(--soc-muted);
+    font-size: 10px;
+}
+
+.soc-legend {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.soc-legend-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+}
+
+.soc-legend-row span {
+    color: var(--soc-muted);
+}
+
+.soc-bars {
+    display: grid;
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.soc-bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-size: 11px;
+}
+
+.soc-bar-track {
+    height: 9px;
+    background: rgba(255,255,255,.06);
+}
+
+.soc-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg,#7f111a,#ff303b);
+    box-shadow: 0 0 12px rgba(255,48,59,.3);
+}
+
+.soc-timeline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 8px;
+    height: 180px;
+    margin-top: 15px;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.soc-timeline-bar {
+    position: relative;
+    width: 100%;
+    max-width: 40px;
+    min-height: 3px;
+    background: linear-gradient(0deg,#711019,#ff303b);
+    box-shadow: 0 0 12px rgba(255,48,59,.15);
+}
+
+.soc-timeline-bar span {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    color: var(--soc-muted);
+    font-size: 9px;
+    transform: translateX(-50%);
+}
+
+.soc-footer {
+    position: relative;
+    z-index: 5;
+    padding: 30px 5%;
+    border-top: 1px solid var(--soc-line);
+    background: #050507;
+    color: var(--soc-muted);
+    font: 500 10px "Chakra Petch",sans-serif;
+    text-align: center;
+}
+
+.soc-footer strong {
+    color: var(--soc-red);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--soc-red);
+    outline-offset: 4px;
+}
+
+@media(max-width:1100px) {
+    .soc-stats {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .soc-layout,
+    .soc-charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .soc-main {
+        width: 92%;
+        padding-top: 45px;
+    }
+
+    .soc-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .soc-stat {
+        padding: 18px 12px;
+    }
+
+    .soc-stat strong {
+        font-size: 29px;
+    }
+
+    .soc-panel-body {
+        padding: 15px;
+    }
+
+    .soc-panel-heading {
+        padding: 17px;
+        font-size: 15px;
+    }
+
+    .soc-header {
+        padding: 16px 4%;
+    }
+
+    .soc-back {
+        font-size: 9px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .soc-stat,
+    .soc-filter,
+    .soc-tab,
+    .soc-back {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="cursor-glow"></div>
+<div class="vignette"></div>
+<div class="noise"></div>
+<div class="scanlines"></div>
+
+<header class="soc-header">
+    <a class="soc-brand" href="index.html">
+        <img src="sh-security-logo.png" alt="">
+        <div>
+            S. HAQUE
+            <small>CYBER OPERATIONS</small>
+        </div>
+    </a>
+
+    <a class="soc-back" href="cyber-lab.html">
+        ← RETURN TO CYBER LAB
+    </a>
+</header>
+
+<main class="soc-main">
+
+    <section>
+        <p class="soc-eyebrow">
+            Cybersecurity Lab // SOC Operations
+        </p>
+
+        <h1 class="soc-title">
+            SOC Operations <span>Dashboard</span>
+        </h1>
+
+        <p class="soc-subtitle">
+            An interactive Security Operations Center simulation
+            demonstrating alert monitoring, incident classification,
+            investigation workflows and defensive security analysis.
+        </p>
+
+        <div class="soc-badge">
+            SIMULATED DATA // EDUCATIONAL ENVIRONMENT
+        </div>
+    </section>
+
+    <section class="soc-stats" aria-label="Simulated security statistics">
+        <div class="soc-stat">
+            <strong id="totalAlerts">28</strong>
+            <span>Total Alerts</span>
+        </div>
+
+        <div class="soc-stat">
+            <strong id="criticalCount">4</strong>
+            <span>Critical</span>
+        </div>
+
+        <div class="soc-stat">
+            <strong id="highCount">7</strong>
+            <span>High</span>
+        </div>
+
+        <div class="soc-stat">
+            <strong id="mediumCount">11</strong>
+            <span>Medium</span>
+        </div>
+
+        <div class="soc-stat">
+            <strong id="lowCount">6</strong>
+            <span>Low</span>
+        </div>
+
+        <div class="soc-stat">
+            <strong id="investigationCount">3</strong>
+            <span>Under Investigation</span>
+        </div>
+    </section>
+
+    <section class="soc-layout">
+
+        <article class="soc-panel">
+            <h2 class="soc-panel-heading">
+                Security Alerts <span>// Sample Queue</span>
+            </h2>
+
+            <div class="soc-panel-body">
+
+                <div class="soc-filters" aria-label="Filter alerts">
+                    <button class="soc-filter active" data-filter="all" type="button" aria-pressed="true">All</button>
+                    <button class="soc-filter" data-filter="critical" type="button" aria-pressed="false">Critical</button>
+                    <button class="soc-filter" data-filter="high" type="button" aria-pressed="false">High</button>
+                    <button class="soc-filter" data-filter="medium" type="button" aria-pressed="false">Medium</button>
+                    <button class="soc-filter" data-filter="low" type="button" aria-pressed="false">Low</button>
+                </div>
+
+                <div class="soc-table-wrap">
+                    <table class="soc-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Alert Name</th>
+                                <th>Source</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alertTable"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </article>
+
+        <article class="soc-panel">
+            <h2 class="soc-panel-heading">
+                Alert <span>Investigation</span>
+            </h2>
+
+            <div class="soc-panel-body">
+
+                <p class="soc-investigation-id" id="selectedAlertId"></p>
+
+                <h3 class="soc-investigation-title" id="selectedAlertTitle"></h3>
+
+                <div style="margin-top:20px">
+                    <div class="soc-field">
+                        <span>Source</span>
+                        <strong id="selectedSource"></strong>
+                    </div>
+
+                    <div class="soc-field">
+                        <span>Severity</span>
+                        <strong id="selectedSeverity"></strong>
+                    </div>
+
+                    <div class="soc-field">
+                        <span>Status</span>
+                        <strong id="selectedStatus"></strong>
+                    </div>
+
+                    <div class="soc-field">
+                        <span>MITRE ATT&CK</span>
+                        <strong id="selectedMitre"></strong>
+                    </div>
+                </div>
+
+                <div class="soc-tabs" aria-label="Investigation sections">
+                    <button class="soc-tab active" data-tab="overview" type="button" aria-pressed="true">Overview</button>
+                    <button class="soc-tab" data-tab="evidence" type="button" aria-pressed="false">Evidence</button>
+                    <button class="soc-tab" data-tab="analysis" type="button" aria-pressed="false">Analysis</button>
+                    <button class="soc-tab" data-tab="recommendation" type="button" aria-pressed="false">Recommendation</button>
+                </div>
+
+                <div class="soc-tab-content" id="investigationContent" aria-live="polite"></div>
+
+            </div>
+        </article>
+
+    </section>
+
+    <section class="soc-charts" aria-label="Simulated alert analytics">
+
+        <article class="soc-panel soc-chart">
+            <h2 class="soc-panel-heading">
+                Alerts by <span>Severity</span>
+            </h2>
+
+            <div class="soc-panel-body">
+                <div class="soc-donut">
+                    <div class="soc-donut-inner">
+                        <strong>28</strong>
+                        <span>ALERTS</span>
+                    </div>
+                </div>
+
+                <div class="soc-legend">
+                    <div class="soc-legend-row">
+                        <span>🔴 Critical</span><strong>4</strong>
+                    </div>
+                    <div class="soc-legend-row">
+                        <span>🔴 High</span><strong>7</strong>
+                    </div>
+                    <div class="soc-legend-row">
+                        <span>🟡 Medium</span><strong>11</strong>
+                    </div>
+                    <div class="soc-legend-row">
+                        <span>🟢 Low</span><strong>6</strong>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="soc-panel soc-chart">
+            <h2 class="soc-panel-heading">
+                Alerts Timeline <span>// Sample 24H</span>
+            </h2>
+
+            <div class="soc-panel-body">
+                <div class="soc-timeline" id="alertTimeline"></div>
+            </div>
+        </article>
+
+        <article class="soc-panel soc-chart">
+            <h2 class="soc-panel-heading">
+                Top Alert <span>Sources</span>
+            </h2>
+
+            <div class="soc-panel-body">
+                <div class="soc-bars" id="sourceBars"></div>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="soc-footer">
+    MD. SADNAN HAQUE // SOC OPERATIONS LAB //
+    <strong>SIMULATED EDUCATIONAL DATA</strong>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="./cyber-lab.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    // All records below are fictional educational examples.
+    // The six visible records are a sample of a fictional 28-alert dataset.
+
+    const alerts = [
+        {
+            id: "ALRT-1047",
+            name: "Multiple Failed Login Attempts",
+            source: "WIN-SRV-01",
+            severity: "critical",
+            status: "investigating",
+            time: "10:42",
+            mitre: "T1110 - Brute Force",
+            overview: "Repeated authentication failures were detected against a privileged account in this simulated scenario.",
+            evidence: "Sample evidence:\n57 failed login attempts within 10 minutes.\nSource: WIN-SRV-01.\nTarget account: administrator.",
+            analysis: "This pattern could indicate a password-guessing attempt. Authentication logs and source information would need further review before reaching a conclusion.",
+            recommendation: "Review authentication logs, verify the source, check for successful logins, and apply appropriate account protection controls."
+        },
+        {
+            id: "ALRT-1046",
+            name: "Suspicious PowerShell Execution",
+            source: "ENDPOINT-07",
+            severity: "high",
+            status: "open",
+            time: "09:58",
+            mitre: "T1059.001 - PowerShell",
+            overview: "A PowerShell execution event was flagged for investigation.",
+            evidence: "Sample evidence:\nPowerShell process activity.\nEndpoint: ENDPOINT-07.\nExecution context requires review.",
+            analysis: "PowerShell is commonly used for legitimate administration. The command context and related events must be examined before classifying the activity.",
+            recommendation: "Review process ancestry, command-line logs, script logging, and endpoint security telemetry."
+        },
+        {
+            id: "ALRT-1045",
+            name: "Unusual Outbound Traffic",
+            source: "FW-CORE-01",
+            severity: "high",
+            status: "investigating",
+            time: "09:17",
+            mitre: "T1041 - Exfiltration Over C2 Channel",
+            overview: "A simulated firewall alert identified an unusual outbound traffic pattern.",
+            evidence: "Sample evidence:\nUnexpected outbound connection pattern.\nSource: FW-CORE-01.\nDestination requires validation.",
+            analysis: "Unusual outbound traffic does not automatically confirm exfiltration. Additional network and endpoint context is needed.",
+            recommendation: "Validate the destination, review traffic volume, inspect relevant logs, and determine whether the activity is authorized."
+        },
+        {
+            id: "ALRT-1044",
+            name: "Possible Phishing Email",
+            source: "O365-SEC",
+            severity: "medium",
+            status: "open",
+            time: "08:39",
+            mitre: "T1566 - Phishing",
+            overview: "A simulated email security alert identified a potentially suspicious message.",
+            evidence: "Sample evidence:\nSuspicious email indicators.\nSource: O365-SEC.\nSender and links require validation.",
+            analysis: "The email may represent a phishing attempt, but sender authenticity and message content require investigation.",
+            recommendation: "Review message headers, verify the sender, inspect suspicious links safely, and follow the organization's email security procedures."
+        },
+        {
+            id: "ALRT-1043",
+            name: "New Admin Account Created",
+            source: "AD-DC-01",
+            severity: "medium",
+            status: "open",
+            time: "07:52",
+            mitre: "T1136 - Create Account",
+            overview: "A simulated directory event recorded the creation of a privileged account.",
+            evidence: "Sample evidence:\nPrivileged account creation event.\nSource: AD-DC-01.\nChange authorization not yet verified.",
+            analysis: "Account creation may be legitimate administration. The change should be compared against approved requests.",
+            recommendation: "Verify authorization, review the account's permissions, and examine associated administrative events."
+        },
+        {
+            id: "ALRT-1042",
+            name: "Port Scan Detected",
+            source: "IDS-01",
+            severity: "low",
+            status: "closed",
+            time: "06:21",
+            mitre: "T1046 - Network Service Discovery",
+            overview: "A simulated intrusion detection alert identified network scanning activity.",
+            evidence: "Sample evidence:\nMultiple connection attempts across different ports.\nSource: IDS-01.\nActivity reviewed in the simulation.",
+            analysis: "The activity was classified as an authorized security scan in this fictional case.",
+            recommendation: "Maintain documentation for approved scans and continue monitoring for unexpected scanning activity."
+        }
+    ];
+
+    const table = document.getElementById("alertTable");
+    const investigationContent = document.getElementById("investigationContent");
+
+    let selectedAlert = alerts[0];
+    let activeTab = "overview";
+    let activeFilter = "all";
+
+    function renderTable() {
+        table.replaceChildren();
+
+        const visibleAlerts = alerts.filter(alert =>
+            activeFilter === "all" || alert.severity === activeFilter
+        );
+
+        if (!visibleAlerts.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 6;
+            cell.textContent = "No sample alerts match this filter.";
+            row.append(cell);
+            table.append(row);
+            return;
+        }
+
+        visibleAlerts.forEach(alert => {
+            const row = document.createElement("tr");
+            row.tabIndex = 0;
+            row.setAttribute("role", "button");
+            row.setAttribute("aria-label", "Investigate " + alert.name);
+            row.setAttribute(
+                "aria-pressed",
+                String(selectedAlert.id === alert.id)
+            );
+
+            if (selectedAlert.id === alert.id) {
+                row.classList.add("selected");
+            }
+
+            const values = [
+                alert.id,
+                alert.name,
+                alert.source
+            ];
+
+            values.forEach(value => {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.append(cell);
+            });
+
+            const severityCell = document.createElement("td");
+            const severity = document.createElement("span");
+            severity.className = "soc-severity " + alert.severity;
+            severity.textContent = alert.severity.toUpperCase();
+            severityCell.append(severity);
+            row.append(severityCell);
+
+            const statusCell = document.createElement("td");
+            const status = document.createElement("span");
+            status.className = "soc-status " + alert.status;
+            status.textContent =
+                alert.status.charAt(0).toUpperCase() +
+                alert.status.slice(1);
+            statusCell.append(status);
+            row.append(statusCell);
+
+            const timeCell = document.createElement("td");
+            timeCell.textContent = alert.time;
+            row.append(timeCell);
+
+            function selectAlert() {
+                selectedAlert = alert;
+                activeTab = "overview";
+                renderTable();
+                renderInvestigation();
+            }
+
+            row.addEventListener("click", selectAlert);
+
+            row.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    selectAlert();
+                    table.querySelector(
+                        'tr[aria-pressed="true"]'
+                    )?.focus();
+                }
+            });
+
+            table.append(row);
+        });
+    }
+
+    function renderInvestigation() {
+        document.getElementById("selectedAlertId").textContent =
+            selectedAlert.id + " // SIMULATED";
+
+        document.getElementById("selectedAlertTitle").textContent =
+            selectedAlert.name;
+
+        document.getElementById("selectedSource").textContent =
+            selectedAlert.source;
+
+        document.getElementById("selectedSeverity").textContent =
+            selectedAlert.severity.toUpperCase();
+
+        document.getElementById("selectedStatus").textContent =
+            selectedAlert.status.toUpperCase();
+
+        document.getElementById("selectedMitre").textContent =
+            selectedAlert.mitre;
+
+        investigationContent.textContent = selectedAlert[activeTab];
+
+        document.querySelectorAll(".soc-tab").forEach(button => {
+            const active = button.dataset.tab === activeTab;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", String(active));
+        });
+    }
+
+    document.querySelectorAll(".soc-filter").forEach(button => {
+        button.addEventListener("click", () => {
+            activeFilter = button.dataset.filter;
+
+            document.querySelectorAll(".soc-filter").forEach(item => {
+                const active = item === button;
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-pressed", String(active));
+            });
+
+            renderTable();
+        });
+    });
+
+    document.querySelectorAll(".soc-tab").forEach(button => {
+        button.addEventListener("click", () => {
+            activeTab = button.dataset.tab;
+            renderInvestigation();
+        });
+    });
+
+    // Fictional hourly values, not live telemetry.
+    const timelineData = [
+        { time: "00", value: 5 },
+        { time: "03", value: 4 },
+        { time: "06", value: 5 },
+        { time: "09", value: 13 },
+        { time: "12", value: 7 },
+        { time: "15", value: 6 },
+        { time: "18", value: 8 },
+        { time: "21", value: 4 }
+    ];
+
+    const timeline = document.getElementById("alertTimeline");
+
+    timelineData.forEach(point => {
+        const bar = document.createElement("div");
+        bar.className = "soc-timeline-bar";
+        bar.style.height = (point.value / 16 * 100) + "%";
+        bar.title = point.time + ":00 - " + point.value + " simulated events";
+
+        const label = document.createElement("span");
+        label.textContent = point.time + ":00";
+
+        bar.append(label);
+        timeline.append(bar);
+    });
+
+    // Fictional source distribution.
+    const sources = [
+        ["WIN-SRV-01", 36],
+        ["ENDPOINT-07", 25],
+        ["FW-CORE-01", 18],
+        ["O365-SEC", 11],
+        ["IDS-01", 10]
+    ];
+
+    const sourceBars = document.getElementById("sourceBars");
+
+    sources.forEach(([name, percent]) => {
+        const wrapper = document.createElement("div");
+
+        const label = document.createElement("div");
+        label.className = "soc-bar-label";
+
+        const sourceName = document.createElement("span");
+        sourceName.textContent = name;
+
+        const value = document.createElement("strong");
+        value.textContent = percent + "%";
+
+        label.append(sourceName, value);
+
+        const track = document.createElement("div");
+        track.className = "soc-bar-track";
+
+        const fill = document.createElement("div");
+        fill.className = "soc-bar-fill";
+        fill.style.width = percent + "%";
+
+        track.append(fill);
+        wrapper.append(label, track);
+        sourceBars.append(wrapper);
+    });
+
+    renderTable();
+    renderInvestigation();
+})();
+</script>
+
+</body>
+</html>
